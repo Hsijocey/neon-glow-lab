@@ -18,8 +18,8 @@ def render(img, lights, Glos=0, Mtrl=0, Exps=0, AmbB=0, AmbC=(255, 255, 255), Bm
     # normals
     if bump is not None and BmpA:
         k = 0.39 * BmpA
-        gx = np.zeros_like(bump); gx[:, 1:-1] = (bump[:, 2:] - bump[:, :-2]) / 2
-        gy = np.zeros_like(bump); gy[1:-1] = (bump[2:] - bump[:-2]) / 2
+        gx = (np.roll(bump, -1, 1) - np.roll(bump, 1, 1)) / 2      # edges wrap around (measured in PS)
+        gy = (np.roll(bump, -1, 0) - np.roll(bump, 1, 0)) / 2
         N = np.stack([-k * gx, k * gy, np.ones_like(bump)], -1)
         N /= np.linalg.norm(N, axis=-1, keepdims=True)
     else:

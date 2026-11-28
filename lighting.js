@@ -19,7 +19,7 @@
 
   let W = 0, H = 0, srcCanvas = null, srcData = null;
   let lights = [], sel = 0;
-  const G = { colorize: '#ffffff', exposure: 0, gloss: 0, metallic: 0, ambience: 0, texture: 'none', height: 1 };
+  const G = { colorize: '#ffffff', exposure: 0, gloss: 0, metallic: 0, ambience: 0, texture: 'none', height: 1, smooth: 0 };
   // 选区（只照圈出来的地方）：polys = 多个多边形（图像坐标，y 向下）；mask = 全分辨率 0–1，null = 整张都照
   let polys = [], cur = null, mask = null;
 
@@ -97,7 +97,11 @@
     // 纹理 -> 高度图
     const k = 0.39 * G.height, useBump = G.texture !== 'none' && G.height > 0;
     let hm = null;
-    if (useBump) { const ch = { r: 0, g: 1, b: 2, a: 3 }[G.texture]; hm = new Float32Array(n); for (let i = 0; i < n; i++) hm[i] = p[i * 4 + ch] / 255; }
+    if (useBump) {
+      const ch = { r: 0, g: 1, b: 2, a: 3 }[G.texture]; hm = new Float32Array(n); for (let i = 0; i < n; i++) hm[i] = p[i * 4 + ch] / 255;
+      // 「高度图平滑」（不是 PS 的参数）：= 在 PS 里先建一个高斯模糊过的 Alpha 通道再拿它当纹理；0 = 和 PS 原样一致
+      if (G.smooth > 0) hm = boxBlur3(hm, w, h, Math.max(1, Math.round(G.smooth * f)));
+    }
     const camX = W / 2, camY = H / 2, camZ = Math.max(W, H) / 2 / TAN15;
     const specAmp = 34 / 255 * (G.gloss + 100) / 200, mt = (G.metallic + 100) / 200, ex = 1 + G.exposure / 100;
     const AC = hex3(G.colorize).map(v => v * G.ambience / 100);
@@ -115,7 +119,9 @@
         const ar = p[q * 4] / 255, ag = p[q * 4 + 1] / 255, ab = p[q * 4 + 2] / 255;
         let nx = 0, ny = 0, nz = 1;
         if (useBump) {
-          const gx = (i > 0 && i < w - 1 ? (hm[q + 1] - hm[q - 1]) / 2 : 0) * f, gy = (j > 0 && j < h - 1 ? (hm[q + w] - hm[q - w]) / 2 : 0) * f;
+          // 中心差分；边缘按 PS 的做法「环绕」到对边（实测：最上一行的邻居是最下一行）
+          const il = i > 0 ? q - 1 : q + w - 1, ir = i < w - 1 ? q + 1 : q - w + 1, ju = j > 0 ? q - w : q + (h - 1) * w, jd = j < h - 1 ? q + w : q - (h - 1) * w;
+          const gx = (hm[ir] - hm[il]) / 2 * f, gy = (hm[jd] - hm[ju]) / 2 * f;
           nx = -k * gx; ny = k * gy; const nn = Math.hypot(nx, ny, 1); nx /= nn; ny /= nn; nz = 1 / nn;
         }
         let vx = camX - X, vy = camY - Y, vz = camZ; const vn = Math.hypot(vx, vy, vz); vx /= vn; vy /= vn; vz /= vn;
@@ -249,7 +255,7 @@
     syncDir();
     $('leColz').value = G.colorize;
     [['leExp', 'exposure'], ['leGlos', 'gloss'], ['leMet', 'metallic'], ['leAmb', 'ambience'], ['leHgt', 'height']].forEach(([id, k]) => { $(id).value = G[k]; $(id + 'N').value = G[k]; });
-    $('leTex').value = G.texture;
+    $('leTex').value = G.texture; $('leSmooth').value = G.smooth; $('leSmoothN').value = G.smooth;
   }
   function schedule(fast) {
     clearTimeout(timer);
@@ -297,7 +303,10 @@
   const pair = (id, set) => { $(id).oninput = () => { $(id + 'N').value = $(id).value; set(+$(id).value); schedule(); }; $(id + 'N').onchange = () => { $(id).value = $(id + 'N').value; set(+$(id + 'N').value); schedule(); }; };
   pair('leInt', v => lights[sel].intensity = v);
   pair('leHot', v => lights[sel].hotspot = v);
-  pair('leExp', v => G.exposure = v); pair('leGlos', v => G.gloss = v); pair('leMet', v => G.metallic = v); pair('leAmb', v => G.ambience = v); pair('leHgt', v => G.height = v);
+  pair('leExp', v => G.exposure = v); pair('leGlos', v => G.gloss = v); pair('leMet', v => G.metallic = v); pair('leAmb', v => G.ambience = v);
+  // 高度只有选了纹理通道才起作用（PS 里纹理为「无」时高度是灰的）；这里拖高度时自动换成「红」通道，免得拖了没反应
+  pair('leSmooth', v => G.smooth = v);
+  pair('leHgt', v => { G.height = v; if (G.texture === 'none' && v > 0) { G.texture = 'r'; $('leTex').value = 'r'; } });
   $('leZ').onchange = () => { const L = lights[sel]; if (L && L.pos) { L.pos[2] = Math.max(1, +$('leZ').value); schedule(); } };
   $('leColz').oninput = () => { G.colorize = $('leColz').value; schedule(); };
   $('leTex').oninput = () => { G.texture = $('leTex').value; schedule(); };

@@ -200,6 +200,8 @@ W.Burns 那两层带蒙版的光源副本，蒙版是把强光挡在脸上，对
       <div><label>环境 <input id="leAmb" type="range" min="-100" max="100" step="1"> <input id="leAmbN" type="number" style="width:56px"></label></div>
       <div><label>纹理 <select id="leTex"><option value="none">无</option><option value="r">红</option><option value="g">绿</option><option value="b">蓝</option><option value="a">透明度（图标外形）</option></select></label></div>
       <div><label>高度 <input id="leHgt" type="range" min="0" max="100" step="1"> <input id="leHgtN" type="number" style="width:56px"></label></div>
+      <div><label title="不是 PS 自带的参数：先把高度图模糊再算立体感，相当于 PS 里新建一个模糊过的 Alpha 通道当纹理。0 = 和 PS 完全一样（细碎浮雕：皱纹、发丝都凸起）；调大 = 整块鼓起来的体积感">高度图平滑 <input id="leSmooth" type="range" min="0" max="30" step="1" value="0"> <input id="leSmoothN" type="number" value="0" style="width:56px"> px</label></div>
+      <div class="note" style="line-height:1.5">立体感 = 纹理 + 高度：选一个通道当高度图（白 = 凸起），高度越大起伏越强。纹理为「无」时高度不起作用（PS 也一样），拖高度会自动切到「红」。仰角调低（斜着打光）起伏会更明显。</div>
     </div>
     <div style="border-top:1px solid #333;margin-top:4px;padding-top:4px">
       <div><b>只照圈出来的地方</b></div>
@@ -814,4 +816,4 @@ document.getElementById('artText').oninput = () => { document.getElementById('ar
 <script src="psdgrade.js?v=3"></script>
 <script src="overlay.js?v=3"></script>
 <script src="lighting_presets.js?v=2"></script>
-<script src="lighting.js?v=3"></script>
+<script src="lighting.js?v=5"></script>
