@@ -23,6 +23,7 @@ C:\Users\Lyu\ClaudeAgent\tools\mingit\cmd\git.exe commit -am "..." ; C:\Users\Ly
 - 模型（`psd-look/wburns/colorize/fit_pair5.py` → `teal_model.json`，网页里的 `TEAL_BASE` / `TEAL_GLOW` 各 256×3）：`RGB = BASE[L] + smooth × GLOW[L]`，BASE 只用有纹理的像素（人像/金属/字）拟合，GLOW 只用平滑像素（光晕）拟合；smooth = exp(-局部标准差/0.04)，窗口 ≈ 长边 0.18%。另有「青色强度」k（相对自身灰度的色偏倍数）。
 - 和彩色原图对比：脸 R/G 0.66 vs 0.63、衬衫 0.68 vs 0.66、光晕 0.94 vs 0.92、手 0.57 vs 0.65；最暗的金属原图更中性（差几个色阶）。注意：PSD 成品本身的暗部比用户这张彩色截图更青（PSD 里人像和徽章同亮度颜色几乎一样）。
 - 透明背景保留；导出原尺寸或指定宽度（逐级减半缩小）。
+- 加了红/金（用户：「再加金色红色同样打光特效」）：红 = `psd-look/wburns/colorize/fit_grade.py` 从 `refs/p399` 成品拟合（gray = 成品亮度，同样 BASE 纹理像素 / GLOW 平滑像素）；Trump 那张实测也是红橙（中间调 186/107/83），参考里没有真正的金 → 金 = 红色那套曲线色相转到 38°、每档亮度不变、色偏 ×1.5（`make_gold.py`）。表 `RED_*` / `GOLD_*`，下拉 `tlTone`，`tlHue` 色相微调 ±30°（`tlRot`：HLS 转色相后拉回原亮度，结果按 tone+hue 缓存）。预览 `psd-look/wburns/colorize/grades_preview.png`。
 
 ## 艺术字栏（2026-11-28，页面下半「艺术字」）
 - 来源：用户的 `Downloads\2023-02-03_economic_boom.psd`（64×64，只复原其中 Group 3 的 ℛℳ 金属花体字，火箭/火焰不管）。拆解与拟合脚本在 `psd-look/boom/`（`rm_render.py` 是 numpy 版，网页 `artRender` 与它逐像素一致，均差 <1 级）。
