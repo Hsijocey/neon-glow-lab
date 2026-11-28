@@ -53,6 +53,26 @@
 <div class="row" id="exOut" style="margin-top:10px;gap:22px;align-items:flex-end"></div>
 <p class="note" id="exNote"></p>
 
+<h1 style="font-size:18px;margin-top:34px;border-top:1px solid #333;padding-top:18px">青色调色（黑白素材 → W.Burns 那张 PSD 的青色调）</h1>
+<div>
+  <label>上传图片（黑白或彩色都行，透明背景会保留） <input id="tlUp" type="file" accept="image/*"></label>
+  <label>青色强度 <input id="tlAmt" type="range" min="0" max="1.5" step=".05" value="1"> <span id="tlAmtV">1.00</span></label>
+  <label title="平滑的光晕（如荧光国徽外圈）额外加青，有纹理的人像/金属不加"><input id="tlGlow" type="checkbox" checked> 光晕加青</label>
+  <label>预览背景 <select id="tlBg"><option value="#262626">深灰</option><option value="#000">纯黑</option><option value="check">棋盘格</option></select></label>
+</div>
+<div class="row" style="margin-top:8px;align-items:flex-start;gap:12px">
+  <div><div class="note">原图</div><canvas id="tlIn" width="10" height="10"></canvas></div>
+  <div><div class="note">调色后（实际像素）</div><canvas id="tlOut" width="10" height="10"></canvas></div>
+</div>
+<div style="margin-top:8px">
+  <label>导出宽度 <input id="tlW" type="number" placeholder="留空 = 原尺寸" min="8" max="4096" style="width:110px"> px</label>
+  <a id="tlDl" style="margin-left:10px;color:#9cf;display:none">下载 PNG</a>
+  <img id="tlImg" style="display:none">
+</div>
+<p class="note">做法：拿用户给的同一张图的黑白版和彩色版（W.Burns PSD 成品），对齐后逐像素拟合（两张截图对齐到缩放 1.000、相关 0.999）。
+颜色 = 按灰度查表的基础调色（只用人像、金属、文字这些有纹理的像素拟合：暗部深青黑 → 中间调青灰 → 高光近白）＋ 平滑光晕额外加青（按局部纹理判断光晕）。
+和原图对比：脸 R/G 0.66 vs 0.63、衬衫 0.68 vs 0.66、光晕 0.94 vs 0.92；最暗的金属部分原图更接近中性灰（差几个色阶）。手机：长按右边的图保存。</p>
+
 <h1 style="font-size:18px;margin-top:34px;border-top:1px solid #333;padding-top:18px">艺术字（金属花体字，仿 economic_boom.psd 的 ℛℳ）</h1>
 <div>
   <label>字 <select id="artSrc"><option value="orig">原版 ℛℳ（PSD 里的字形）</option><option value="custom">自己输入 →</option></select></label>
@@ -577,4 +597,73 @@ function artRun() {
 }
 ['artSrc', 'artBg', 'artPad', 'artCustom', 'artGlow'].forEach(id => document.getElementById(id).oninput = artRun);
 document.getElementById('artText').oninput = () => { document.getElementById('artSrc').value = 'custom'; artRun(); };
+/* ===================== 青色调色：黑白素材 → W.Burns PSD 的青色调 =====================
+   模型（psd-look/wburns/colorize/fit_pair5.py，在用户给的黑白/彩色同图上拟合）：
+   RGB = TEAL_BASE[L] + smooth * TEAL_GLOW[L]；smooth = exp(-局部标准差/0.04)，局部窗口 ≈ 图长边 0.18%（拟合时 817px 图上 1.5px）。
+   青色强度 k：结果相对它自己的灰度做 k 倍色偏（0 = 纯灰，1 = 拟合值）。 */
+const TEAL_BASE = [3,2,2,3,2,2,3,3,3,4,3,3,4,4,4,5,4,4,5,5,5,6,6,6,6,7,7,7,8,8,7,9,9,8,10,10,9,12,12,9,13,13,10,14,14,10,15,15,11,16,17,12,17,18,12,18,19,13,19,20,14,21,21,14,22,22,15,23,23,15,24,24,16,25,26,17,26,27,17,27,28,18,28,29,18,30,31,19,31,32,19,32,33,20,33,34,20,35,36,21,36,37,21,37,38,22,38,39,22,39,40,22,40,41,23,42,43,23,43,44,24,44,45,24,45,47,24,47,48,25,48,49,25,49,51,26,50,52,26,51,53,27,52,54,28,53,56,28,54,57,29,55,58,30,56,60,30,58,61,31,59,62,31,60,63,32,61,65,32,62,66,33,63,67,34,64,68,34,65,69,35,66,70,36,67,71,36,68,72,37,70,74,38,71,75,38,72,76,39,73,77,39,75,79,40,76,80,41,77,81,41,78,82,42,79,83,42,80,84,43,81,85,44,82,85,45,83,86,46,84,87,47,85,88,48,86,90,50,87,91,50,88,92,51,90,93,51,91,94,52,92,96,52,93,97,53,94,98,53,96,99,54,97,101,54,98,102,55,99,103,56,100,104,57,101,105,58,102,106,59,103,107,60,104,108,60,105,109,61,106,110,62,107,111,63,108,112,64,109,113,64,110,114,65,111,115,66,112,116,67,113,117,68,114,118,69,116,119,70,117,121,71,118,122,72,119,123,73,120,124,74,121,125,75,122,126,76,123,127,76,124,129,77,125,130,78,126,131,79,128,132,80,129,133,81,130,134,82,131,135,84,132,136,85,133,137,86,134,137,87,135,138,88,136,139,89,137,140,90,138,141,91,139,142,92,140,143,93,141,144,95,142,145,96,143,146,97,144,147,99,145,148,100,146,149,101,147,150,102,148,151,103,149,152,103,150,153,104,151,154,105,153,155,106,154,156,106,155,157,107,156,158,108,158,160,109,159,161,110,160,162,111,161,163,112,162,164,113,163,165,114,164,166,115,165,167,115,166,168,116,167,169,117,168,170,118,170,171,119,170,171,120,171,172,122,172,173,123,173,174,125,174,175,126,175,176,127,176,177,128,177,178,128,178,179,129,179,180,129,180,181,130,182,182,130,183,183,131,184,184,131,185,185,132,186,186,133,187,187,135,187,187,137,188,188,138,189,189,140,190,190,143,190,190,144,191,191,146,192,192,148,193,193,149,194,194,151,195,195,152,196,195,153,197,196,155,197,196,156,198,197,158,199,198,159,200,199,160,201,200,161,201,200,163,202,201,164,203,202,166,204,203,167,205,204,169,206,204,171,207,205,173,208,206,175,208,207,177,209,207,179,210,208,180,211,209,182,212,210,183,213,211,184,214,212,186,215,213,187,215,213,188,216,214,190,217,215,191,218,216,192,219,217,194,220,217,195,221,218,197,222,219,199,222,220,200,223,220,202,224,221,204,225,222,205,226,223,207,226,223,208,227,224,209,228,225,211,229,226,212,229,226,213,230,227,214,231,228,216,232,229,217,233,229,218,234,230,219,235,231,221,236,232,222,237,232,223,238,233,225,239,234,226,240,235,228,240,235,229,241,236,231,242,237,233,243,238,235,243,238,237,244,239,238,245,240,240,246,240,241,246,241,243,247,241,244,248,242,246,249,242,247,249,243,248,250,243,250,251,244,251,251,244,252,251,244,253,252,245,253,252,245,254,252,245,254,252,245];
+const TEAL_GLOW = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,0,1,2,0,1,2,0,1,3,0,1,3,0,0,3,0,0,4,0,0,4,0,0,5,0,0,5,0,0,5,0,0,6,0,0,6,0,-1,7,0,-1,7,0,-1,8,-1,-2,8,-1,-2,8,-1,-2,8,-1,-2,8,-1,-2,8,-1,-2,8,-1,-2,8,-1,-1,8,-1,-1,7,-1,-1,7,-1,-1,7,-1,-1,7,-1,-1,7,-1,-1,6,-1,-1,6,0,-1,6,0,0,6,0,0,6,1,0,6,1,0,6,1,0,5,0,0,5,0,0,5,0,0,5,-1,0,4,-1,0,4,-1,0,3,-1,0,2,0,0,2,0,1,1,0,1,-1,1,1,-2,1,1,-3,1,1,-4,2,2,-5,2,2,-6,2,2,-6,1,1,-7,1,1,-7,1,1,-8,1,1,-8,1,2,-8,1,2,-9,1,2,-9,1,2,-9,1,2,-10,1,2,-10,2,3,-11,2,3,-11,2,3,-12,3,3,-12,3,3,-12,3,3,-13,2,3,-13,2,3,-13,2,3,-13,2,2,-14,2,2,-14,2,2,-14,2,3,-14,3,4,-15,3,4,-15,3,5,-15,3,6,-15,3,7,-16,3,7,-16,3,7,-17,3,7,-18,3,7,-18,4,7,-19,4,7,-19,4,7,-20,4,7,-21,4,7,-21,4,7,-21,4,8,-22,4,8,-22,4,8,-23,4,8,-23,5,8,-24,5,8,-25,5,8,-25,5,8,-26,4,8,-26,4,8,-26,4,7,-26,4,7,-26,3,7,-26,3,7,-27,3,7,-27,3,6,-28,3,6,-29,3,7,-30,3,7,-31,4,7,-32,4,8,-33,5,9,-33,6,9,-34,7,10,-34,7,10,-35,8,10,-35,8,10,-36,8,10,-37,8,10,-38,8,10,-38,7,10,-39,7,10,-40,7,10,-40,7,10,-41,7,10,-41,7,10,-41,7,10,-41,7,10,-41,7,10,-41,7,10,-41,7,10,-41,7,10,-41,6,10,-41,6,9,-41,6,9,-41,6,9,-41,6,10,-41,6,10,-41,6,10,-41,6,9,-41,5,9,-40,5,9,-40,5,9,-40,5,9,-40,5,9,-40,6,10,-41,6,10,-41,6,10,-42,7,11,-42,7,11,-42,7,11,-42,7,10,-41,7,10,-41,7,10,-40,6,10,-39,6,10,-37,6,10,-36,6,10,-35,6,10,-34,6,10,-34,6,9,-34,6,9,-34,6,9,-33,6,9,-30,5,8,-27,4,7,-21,3,5,-15,1,3,-8,-1,0,-2,-2,-2,4,-3,-3,7,-4,-5,9,-5,-5,10,-5,-6,10,-5,-6,8,-4,-5,5,-4,-5,0,-2,-3,-6,-1,-1,-13,1,2,-21,3,5,-28,5,7,-35,7,10,-39,8,11,-42,9,13,-44,9,13,-45,9,13,-45,9,13,-46,10,14,-46,10,14,-46,10,14,-46,10,13,-47,10,13,-47,10,13,-47,10,13,-45,10,13,-42,9,11,-37,7,10,-30,6,8,-24,4,6,-19,3,4,-16,3,3,-15,3,3,-17,4,4,-21,5,5,-27,7,7,-33,9,9,-37,10,10,-40,11,11,-41,11,11,-42,11,11,-42,11,11,-41,11,11,-40,11,11,-39,11,11,-39,11,11,-38,10,10,-37,10,10,-36,10,10,-34,10,9,-33,9,9,-32,9,9,-30,9,8,-29,8,8,-28,8,8,-27,8,7,-26,7,7,-25,7,6,-24,7,6,-23,6,5,-21,6,5,-19,5,4,-17,4,4,-14,4,3,-11,3,3,-9,3,2,-6,2,2,-4,1,1,-3,1,1,-1,1,1,-1,0,0,0,0,0,0,0,0,0,0,0];
+
+let tlSrc = null;
+function tlBox(a, W, H, r) {                 // 积分图盒式均值
+  const I = new Float64Array((W + 1) * (H + 1));
+  for (let y = 0; y < H; y++) { let s = 0; for (let x = 0; x < W; x++) { s += a[y * W + x]; I[(y + 1) * (W + 1) + x + 1] = I[y * (W + 1) + x + 1] + s; } }
+  const o = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const x0 = Math.max(0, x - r), x1 = Math.min(W, x + r + 1), y0 = Math.max(0, y - r), y1 = Math.min(H, y + r + 1);
+    o[y * W + x] = (I[y1 * (W + 1) + x1] - I[y0 * (W + 1) + x1] - I[y1 * (W + 1) + x0] + I[y0 * (W + 1) + x0]) / ((x1 - x0) * (y1 - y0));
+  }
+  return o;
+}
+function tlColorize(src, k, glowOn) {
+  const W = src.width, H = src.height, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.drawImage(src, 0, 0);
+  const d = g.getImageData(0, 0, W, H), p = d.data, n = W * H;
+  const L = new Float32Array(n), L2 = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const v = (p[i * 4] * 0.299 + p[i * 4 + 1] * 0.587 + p[i * 4 + 2] * 0.114) / 255; L[i] = v; L2[i] = v * v; }
+  let sm = null;
+  if (glowOn) {
+    const r = Math.max(1, Math.round(Math.max(W, H) * 0.0018 * 1.7));   // 高斯 σ≈1.5 ↔ 盒半径≈1.7σ
+    const m1 = tlBox(L, W, H, r), m2 = tlBox(L2, W, H, r); sm = new Float32Array(n);
+    for (let i = 0; i < n; i++) sm[i] = Math.exp(-Math.sqrt(Math.max(0, m2[i] - m1[i] * m1[i])) / 0.04);
+  }
+  for (let i = 0; i < n; i++) {
+    const li = Math.min(255, Math.max(0, Math.round(L[i] * 255))) * 3, s = sm ? sm[i] : 0;
+    let R = TEAL_BASE[li] + s * TEAL_GLOW[li], G = TEAL_BASE[li + 1] + s * TEAL_GLOW[li + 1], B = TEAL_BASE[li + 2] + s * TEAL_GLOW[li + 2];
+    const Y = R * 0.299 + G * 0.587 + B * 0.114;
+    p[i * 4] = Math.max(0, Math.min(255, Y + k * (R - Y)));
+    p[i * 4 + 1] = Math.max(0, Math.min(255, Y + k * (G - Y)));
+    p[i * 4 + 2] = Math.max(0, Math.min(255, Y + k * (B - Y)));   // alpha 原样保留
+  }
+  g.putImageData(d, 0, 0); return c;
+}
+let tlUrl = null;
+function tlRun() {
+  const $ = id => document.getElementById(id);
+  $('tlAmtV').textContent = (+$('tlAmt').value).toFixed(2);
+  if (!tlSrc) return;
+  const out = tlColorize(tlSrc, +$('tlAmt').value, $('tlGlow').checked);
+  const bgv = $('tlBg').value, show = (cv, im) => {
+    const maxW = Math.min(560, window.innerWidth - 40), s = Math.min(1, maxW / im.width);
+    cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s); const g = cv.getContext('2d');
+    if (bgv === 'check') { for (let y = 0; y < cv.height; y += 8) for (let x = 0; x < cv.width; x += 8) { g.fillStyle = ((x + y) / 8) % 2 ? '#444' : '#2a2a2a'; g.fillRect(x, y, 8, 8); } }
+    else { g.fillStyle = bgv; g.fillRect(0, 0, cv.width, cv.height); }
+    g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, cv.width, cv.height);
+  };
+  show($('tlIn'), tlSrc); show($('tlOut'), out);
+  // 导出：原尺寸或指定宽度（逐级减半缩小），透明背景保留
+  let ex = out; const tw = +$('tlW').value;
+  if (tw >= 8 && tw !== out.width) {
+    let cur = out; const th = Math.round(out.height * tw / out.width);
+    while (cur.width / 2 > tw) { const nn = document.createElement('canvas'); nn.width = Math.ceil(cur.width / 2); nn.height = Math.ceil(cur.height / 2); const gg = nn.getContext('2d'); gg.imageSmoothingQuality = 'high'; gg.drawImage(cur, 0, 0, nn.width, nn.height); cur = nn; }
+    ex = document.createElement('canvas'); ex.width = tw; ex.height = th; const gx = ex.getContext('2d'); gx.imageSmoothingQuality = 'high'; gx.drawImage(cur, 0, 0, tw, th);
+  }
+  ex.toBlob(b => {
+    if (tlUrl) URL.revokeObjectURL(tlUrl); tlUrl = URL.createObjectURL(b);
+    const a = $('tlDl'); a.href = tlUrl; a.download = `teal_${ex.width}x${ex.height}.png`; a.style.display = 'inline'; a.textContent = `下载 PNG（${ex.width}×${ex.height}）`;
+    const im = $('tlImg'); im.src = tlUrl; im.style.cssText = 'display:block;margin-top:8px;max-width:100%;background:repeating-conic-gradient(#444 0 25%,#2a2a2a 0 50%) 0 0/12px 12px';
+  }, 'image/png');
+}
+document.getElementById('tlUp').onchange = e => { const f = e.target.files[0]; if (!f) return; const im = new Image(); im.onload = () => { tlSrc = im; tlRun(); }; im.src = URL.createObjectURL(f); };
+['tlAmt', 'tlGlow', 'tlBg', 'tlW'].forEach(id => document.getElementById(id).oninput = tlRun);
 </script>
