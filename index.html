@@ -1,0 +1,331 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>霓虹光效实验台 · 红 / 金</title>
+<style>
+  body { background:#1b1b1b; color:#ddd; font:14px system-ui, sans-serif; margin:16px; }
+  h2 { font-size:15px; margin:18px 0 6px; color:#aaa; font-weight:600 }
+  .row { display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap }
+  canvas, img { image-rendering:pixelated; background:#000 }
+  .ref img { height:194px }
+  label { margin-right:14px }
+  .note { color:#888; font-size:12px; max-width:900px; line-height:1.6 }
+</style>
+<h1 style="font-size:18px">霓虹光效实验台（红 = 粉红霓虹，金 = 柠檬金霓虹）</h1>
+<div>
+  <label>预设 <select id="preset"><option value="red">红</option><option value="gold">金</option></select></label>
+  <label>强度 <input id="amt" type="range" min="0" max="2" step=".05" value="1"></label>
+  <label>背景 <select id="bg"><option value="photo">暗照片</option><option value="black">纯黑</option></select></label>
+  <label>上传白色/任意 PNG 图标 <input id="up" type="file" accept="image/*"></label>
+</div>
+<h2>渲染结果（1×，下方 2× 放大）</h2>
+<div class="row"><canvas id="out" width="560" height="230"></canvas></div>
+<div class="row" style="margin-top:8px"><canvas id="zoom" width="1120" height="460"></canvas></div>
+<h2>叠字预设（2–3 行荧光字上下压叠，参考图 12）</h2>
+<div>
+  <label>第 1 行（最后面）<input id="s1" value="СТРАХОВКА" size="12"> 字号 <input id="z1" type="number" value="21" style="width:46px"></label>
+  <label>第 2 行 <input id="s2" value="ПОСОБИЯ" size="12"> 字号 <input id="z2" type="number" value="28" style="width:46px"></label>
+  <label>第 3 行（最前面，留空 = 两行）<input id="s3" value="ПЕНСИИ" size="12"> 字号 <input id="z3" type="number" value="43" style="width:46px"></label>
+</div>
+<div style="margin-top:6px">
+  <label>压叠 <input id="ov" type="range" min="0" max="0.35" step=".01" value="0.12"> </label>
+  <label>外光大小 <input id="gsz" type="range" min="0.2" max="1.2" step=".05" value="0.55"></label>
+  <label>后排压暗 <input id="burn" type="range" min="0" max="1.5" step=".05" value="1"></label>
+  <label>对齐 <select id="al"><option value="center">居中</option><option value="left">左</option><option value="right">右</option></select></label>
+  <label>副标题（白字，可空）<input id="sub" value="扩大社会保障" size="12"></label>
+</div>
+<div class="row" style="margin-top:8px"><canvas id="stack" width="420" height="200"></canvas><canvas id="stackZ" width="840" height="400"></canvas><img id="stackRef" src="glowref/12.png" style="height:264px"></div>
+
+<h2>按像素导出（PNG，正方形，手机长按图片即可保存）</h2>
+<div>
+  <label>导出哪个 <select id="exItem">
+    <option value="stack">叠字</option><option value="text">英文两行字</option><option value="zh">中文字</option>
+    <option value="rings">圆环</option><option value="icon">图标（红 = 骷髅 / 金 = 网络）</option><option value="upload">上传的图标</option>
+  </select></label>
+  <label>背景 <select id="exBg"><option value="trans">透明</option><option value="black">纯黑</option></select></label>
+  <label>留边 <input id="exPad" type="number" value="1" min="0" max="10" style="width:40px"> px</label>
+  <label>自定义尺寸 <input id="exCustom" type="number" placeholder="如 64" min="8" max="2048" style="width:70px"></label>
+  <label><input id="exGlow" type="checkbox" checked> 含外光（取消 = 只按字身裁切，光晕可能被切掉）</label>
+</div>
+<div class="row" id="exOut" style="margin-top:10px;gap:22px;align-items:flex-end"></div>
+<p class="note" id="exNote"></p>
+
+<h2>参考（用户截图）</h2>
+<div class="row ref" id="refs"></div>
+<p class="note">配方（来自 work/glow_profile.py 的量测）：①字面竖向渐变——红：顶 #FADCE2 → 底 #FF6A82；金：顶 #F5E9C2 → 底 #EEE05E（越往下越饱和）。
+②紧光晕：主体色（红 #D2304E / 金 #D07410，比字面更深、更偏橙）贴着字边 1–2px，距字 2px 处亮度掉到约 40%。
+③宽辉光：同色、半径约字高 0.3–0.5、低透明度，叠加模式 lighter，让周围暗物体被染色。
+④最后再叠一层 1px 的近白高光核心（只在笔画内部），让粗笔画中心最亮。</p>
+
+<script>
+const PRESETS = {
+  red:  { top:'#f8dee2', mid:'#fa96a8', bot:'#fe6880', halo:'205,70,98',  bloom:'230,60,95',  core:'255,236,240' },
+  gold: { top:'#f4e8be', mid:'#f2e596', bot:'#f0e462', halo:'214,140,44', bloom:'235,150,30', core:'255,250,225' },
+};
+const REFS = { red:['1','2','3','4'], gold:['5','6','7','8','9','10','11'] };
+
+/* 核心：把任意 alpha 形状（字、圆环、图标）变成霓虹。mask = 画好形状的 canvas（颜色不限，只用 alpha）。
+   bands = [[y0,y1],...] 每一行字/每个图标的竖向范围，用来铺字面渐变；不给就用整张的范围。 */
+function neon(dst, mask, x, y, P, amt = 1, bands, phase) {   // phase: 'bloom' 只画宽辉光 / 'body' 只画字和紧光晕 / 不给 = 全部
+  const W = mask.width, H = mask.height;
+  const fill = document.createElement('canvas'); fill.width = W; fill.height = H;
+  const f = fill.getContext('2d');
+  // 1) 字面渐变（只染在形状上）
+  f.drawImage(mask, 0, 0);
+  f.globalCompositeOperation = 'source-atop';
+  f.fillStyle = P.mid; f.fillRect(0, 0, W, H);
+  // 每条渐变铺满它那一整段（到相邻两行的中点），带之外由渐变自动延续首/尾色。
+  // 以前只铺 [a,b]，带外是一块平的 mid 色：叠字时后排字底被截短的那截露成一条亮横线（用户 2026-11-28 截图）
+  const bs = bands || [[0, H]];
+  bs.forEach(([a, b], i) => {
+    const g = f.createLinearGradient(0, a, 0, b);
+    (P.stops || [[0, P.top], [.5, P.mid], [1, P.bot]]).forEach(([t, c]) => g.addColorStop(t, c));
+    const y0 = i === 0 ? 0 : (bs[i - 1][1] + a) / 2, y1 = i === bs.length - 1 ? H : (b + bs[i + 1][0]) / 2;
+    f.fillStyle = g; f.fillRect(0, y0, W, y1 - y0);
+  });
+  // 4) 笔画中心高光：形状自身向内收 1px（用 destination-in 叠两次错位）后提亮
+  const core = document.createElement('canvas'); core.width = W; core.height = H;
+  const k = core.getContext('2d');
+  k.drawImage(mask, 0, 0);
+  k.globalCompositeOperation = 'destination-in';
+  [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy]) => k.drawImage(mask, dx, dy));
+  k.globalCompositeOperation = 'source-in';
+  k.fillStyle = 'rgba(' + P.core + ',' + (P.coreA == null ? 0.08 : P.coreA) + ')'; k.fillRect(0, 0, W, H);
+
+  const OFF = 10000;
+  dst.save();
+  // 3) 宽辉光（lighter，染亮背景）
+  dst.shadowOffsetX = OFF; dst.shadowOffsetY = 0;
+  // phase: undefined = 全部；叠字时分三遍画（所有排的 bloom → 所有排的 halo → 从后往前的 body），
+  // 这样前排的光晕只落在背景上，不会糊到后排的字面上（用户 2026-11-28 截图指出后排字被糊）
+  const gs = P.glowSize == null ? 1 : P.glowSize;
+  if (!phase || phase === 'bloom') {
+    dst.globalCompositeOperation = 'lighter';
+    const h = bands ? Math.max(...bands.map(([a, b]) => b - a)) : H;
+    dst.shadowColor = 'rgba(' + P.bloom + ',' + (0.55 * amt) + ')'; dst.shadowBlur = h * 0.45 * gs;
+    dst.drawImage(mask, x - OFF, y);
+    dst.shadowColor = 'rgba(' + P.bloom + ',' + (0.35 * amt) + ')'; dst.shadowBlur = h * 0.9 * gs;
+    dst.drawImage(mask, x - OFF, y);
+  }
+  // 2) 紧光晕（normal，压住背景，偏深偏橙）
+  dst.globalCompositeOperation = 'source-over';
+  if (!phase || phase === 'halo') {
+    dst.shadowColor = 'rgba(' + P.halo + ',' + Math.min(1, 0.85 * amt) + ')'; dst.shadowBlur = 3 * gs;
+    dst.drawImage(mask, x - OFF, y);
+    dst.shadowColor = 'rgba(' + P.halo + ',' + Math.min(1, 0.6 * amt) + ')'; dst.shadowBlur = 6 * gs;
+    dst.drawImage(mask, x - OFF, y);
+  }
+  // 叠字的暗缝：只贴着字边很窄的一圈深色，前排字盖到后排字上时中间留一道细缝
+  if ((!phase || phase === 'body') && P.seam) { dst.shadowColor = 'rgba(40,14,0,' + P.seam + ')'; dst.shadowBlur = 1.5; dst.drawImage(mask, x - OFF, y); }
+  dst.restore();
+  if (phase === 'bloom' || phase === 'halo') return;
+  dst.drawImage(fill, x, y);
+  dst.save(); dst.globalCompositeOperation = 'lighter'; dst.drawImage(core, x, y); dst.restore();
+}
+
+function textMask(lines, font, size, lh) {
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  g.font = `${size}px ${font}`;
+  const w = Math.ceil(Math.max(...lines.map(s => g.measureText(s).width))) + 8;
+  c.width = w; c.height = lines.length * lh + 8;
+  g.font = `${size}px ${font}`; g.fillStyle = '#fff'; g.textBaseline = 'alphabetic';
+  const bands = [];
+  lines.forEach((s, i) => {
+    const base = 4 + i * lh + size * 0.86;
+    g.fillText(s, 4, base);
+    bands.push([base - size * 0.72, base]);   // 大写字高 ≈ 0.72em
+  });
+  return { c, bands };
+}
+function ringsMask(R) {
+  const c = document.createElement('canvas'); c.width = c.height = R * 2 + 8;
+  const g = c.getContext('2d'); g.strokeStyle = '#fff';
+  [R, R * .78, R * .56].forEach((r, i) => { g.lineWidth = 4 - i * .5; g.beginPath(); g.arc(R + 4, R + 4, r, Math.PI * 1.05, Math.PI * 1.95); g.stroke(); });
+  return c;
+}
+function netMask() {   // 金色网络图（参考图 8）：圆 + 连线 + 人像剪影
+  const c = document.createElement('canvas'); c.width = 170; c.height = 110;
+  const g = c.getContext('2d'); g.strokeStyle = g.fillStyle = '#fff'; g.lineWidth = 2;
+  const N = [[25,30,14],[85,22,11],[140,45,14],[60,80,12],[120,88,10]];
+  [[0,1],[1,2],[0,3],[3,4],[2,4],[1,3]].forEach(([a,b]) => { g.beginPath(); g.moveTo(N[a][0],N[a][1]); g.lineTo(N[b][0],N[b][1]); g.stroke(); });
+  N.forEach(([x,y,r]) => {
+    g.save(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); g.restore();
+    g.beginPath(); g.arc(x,y,r,0,7); g.stroke();
+    g.beginPath(); g.arc(x, y - r*.25, r*.3, 0, 7); g.fill();
+    g.beginPath(); g.ellipse(x, y + r*.5, r*.55, r*.35, 0, Math.PI, 0); g.fill();
+  });
+  return c;
+}
+function skullMask() {  // 像素骷髅（参考图 4 的形）
+  const P = ['..XXXXX..','.XXXXXXX.','XXXXXXXXX','XX..X..XX','XX..X..XX','XXXX.XXXX','.XXXXXXX.','..X.X.X..','X.......X','.XX...XX.','...XXX...','.XX...XX.','X.......X'];
+  const s = 5, c = document.createElement('canvas'); c.width = 9*s; c.height = P.length*s;
+  const g = c.getContext('2d'); g.fillStyle = '#fff';
+  P.forEach((r, y) => [...r].forEach((ch, x) => ch === 'X' && g.fillRect(x*s, y*s, s, s)));
+  return c;
+}
+
+let upload = null;
+function bgPhoto(g, W, H) {
+  g.fillStyle = '#060404'; g.fillRect(0, 0, W, H);
+  // 模拟参考图里的暗照片底：几块低亮度的人形/斑块 + 噪点
+  const rnd = (i) => (Math.sin(i * 91.7) * 43758.5) % 1;
+  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(${60+40*Math.abs(rnd(i))},${45+30*Math.abs(rnd(i+3))},${40},${.25})`;
+    g.beginPath(); g.ellipse(Math.abs(rnd(i+1))*W, Math.abs(rnd(i+2))*H, 20+30*Math.abs(rnd(i+4)), 30+40*Math.abs(rnd(i+5)), 0, 0, 7); g.fill(); }
+}
+function render() {
+  const P = PRESETS[preset.value], amt = +document.getElementById('amt').value;
+  const out = document.getElementById('out'), g = out.getContext('2d');
+  if (bg.value === 'black') { g.fillStyle = '#000'; g.fillRect(0, 0, out.width, out.height); } else bgPhoto(g, out.width, out.height);
+  const red = preset.value === 'red';
+  const t = red ? textMask(['СВЕРХ', 'ЧЕЛОВЕК'], '"Arial Black", Impact, sans-serif', 30, 27)
+                : textMask(['EVERY DAY', 'IS NIGHT'], '"Arial Black", Impact, sans-serif', 30, 27);
+  neon(g, t.c, 12, 12, P, amt, t.bands);
+  const z = textMask(['超人之神 炫目之光'], '"Microsoft YaHei", sans-serif', 26, 30);
+  neon(g, z.c, 12, 90, P, amt, z.bands.map(([a, b]) => [a - 4, b + 4]));
+  neon(g, ringsMask(46), 270, 20, P, amt);
+  if (red) neon(g, skullMask(), 400, 40, P, amt); else neon(g, netMask(), 370, 10, P, amt);
+  if (upload) { const c = document.createElement('canvas'); const s = Math.min(1, 90 / upload.height); c.width = upload.width*s; c.height = upload.height*s; c.getContext('2d').drawImage(upload, 0, 0, c.width, c.height); neon(g, c, 280, 130, P, amt); }
+  const zc = document.getElementById('zoom').getContext('2d'); zc.imageSmoothingEnabled = false;
+  zc.drawImage(out, 0, 0, 1120, 460);
+  document.getElementById('refs').innerHTML = REFS[preset.value].map(n => `<img src="glowref/${n}.png">`).join('');
+}
+/* 叠字：量自参考图 12（work/glow_stack 量测，见 CLAUDE.md）。
+   最前排 = 正常字面（暖白 → 柠檬 / 粉白 → 桃红）；往后每一排的字面在底部「烧」成更深更饱和的颜色，
+   越靠后越深（金：中排底 208,139,55，后排底 189,108,38）。从后往前画，前排的暗缝 + 光晕压住后排底边。 */
+const STACK = {
+  gold: [
+    [[0, '#fbf1db'], [.5, '#fceea4'], [1, '#fce964']],                       // 最前排
+    [[0, '#faefdb'], [.3, '#f7e6b2'], [.5, '#f1d28a'], [.7, '#e3b15c'], [1, '#d08b37']],   // 后 1 排
+    [[0, '#f6e6bf'], [.27, '#f1d59c'], [.45, '#eac178'], [.64, '#dfa957'], [.82, '#d08b3c'], [1, '#bd6c26']]  // 后 2 排
+  ],
+  red: [
+    [[0, '#f8dee2'], [.5, '#fa96a8'], [1, '#fe6880']],
+    [[0, '#f9e0e4'], [.3, '#f6b9c4'], [.5, '#f0899c'], [.7, '#e15a76'], [1, '#c83a5a']],
+    [[0, '#f4d6dc'], [.27, '#f0aebb'], [.45, '#e88094'], [.64, '#d85672'], [.82, '#c23a58'], [1, '#a82844']]
+  ]
+};
+const mix = (a, b, t) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.substr(1 + i, 2), 16) * (1 - t) + parseInt(b.substr(1 + i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
+// burn = 0 → 后排也用最前排的颜色；1 = 参考图；>1 更深（按「最前排 → 该排」的差值外推，只取底部几档）
+function stackStops(name, depth, burn) {
+  if (depth === 0) return STACK[name][0];
+  const deep = STACK[name][Math.min(depth, 2)], front = STACK[name][0];
+  const colAt = (st, t) => { for (let i = 1; i < st.length; i++) if (t <= st[i][0]) { const [t0, c0] = st[i - 1], [t1, c1] = st[i]; return mix(c0, c1, (t - t0) / (t1 - t0)); } return st[st.length - 1][1]; };
+  return deep.map(([t, c]) => { const f = colAt(front, t); return [t, extrap(f, c, burn)]; });
+}
+function extrap(f, c, k) { return '#' + [0, 2, 4].map(i => { const a = parseInt(f.substr(1 + i, 2), 16), b = parseInt(c.substr(1 + i, 2), 16); return Math.max(0, Math.min(255, Math.round(a + (b - a) * k))).toString(16).padStart(2, '0'); }).join(''); }
+
+function renderStack(cv, withBg = true) {
+  const $ = id => document.getElementById(id);
+  const name = preset.value, amt = +$('amt').value, ov = +$('ov').value, burn = +$('burn').value, al = $('al').value;
+  cv = cv || $('stack'); const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height);
+  if (!withBg) {} else if (bg.value === 'black') { g.fillStyle = '#000'; g.fillRect(0, 0, cv.width, cv.height); } else bgPhoto(g, cv.width, cv.height);
+  const font = '"Arial Black", Impact, sans-serif';
+  const rows = [['s1', 'z1'], ['s2', 'z2'], ['s3', 'z3']].map(([a, b]) => ({ t: $(a).value.trim(), z: +$(b).value })).filter(r => r.t);
+  const n = rows.length, cx = cv.width / 2, CAP = 0.716;
+  // 先排位置：每排的大写字高 = 0.716em；下一排的字顶压进上一排字底 ov × 下一排字高
+  // 导出用的透明画布上方多留位置，免得外光被切
+  let y = withBg ? 14 : 80; const placed = rows.map((r, i) => {
+    const m = textMask([r.t], font, r.z, r.z * 1.1);
+    const capTop = m.bands[0][0], cap = r.z * CAP;
+    if (i > 0) y -= ov * cap;
+    const p = { m, depth: n - 1 - i, top: y - capTop };
+    y += cap; return p;
+  });
+  // 后排的渐变终点 = 被下一排盖住的地方（参考图里最深的颜色正好露在暗缝上面）
+  placed.forEach((p, i) => { if (i < n - 1) { const nx = rows[i + 1].z * CAP; p.m.bands = p.m.bands.map(([a, b]) => [a, b - ov * nx]); } });
+  const wMax = Math.max(...placed.map(p => p.m.c.width));
+  // 从后往前画（第 1 行最先）
+  // 先画所有宽辉光，再从后往前画字身：前排的辉光不能叠亮后排的字（否则后排底部的「烧暗」就没了）
+  ['bloom', 'halo', 'body'].forEach(phase => placed.forEach(p => {
+    const x = al === 'center' ? cx - p.m.c.width / 2 : al === 'left' ? cx - wMax / 2 : cx + wMax / 2 - p.m.c.width;
+    const P = Object.assign({}, PRESETS[name], { stops: stackStops(name, p.depth, burn), seam: 0.9, coreA: 0, glowSize: +$('gsz').value });
+    neon(g, p.m.c, Math.round(x), Math.round(p.top), P, amt, p.m.bands, phase);
+  }));
+  const sub = $('sub').value.trim();
+  if (sub) {
+    g.save(); g.font = '20px "Microsoft YaHei", sans-serif'; g.textAlign = 'center'; g.fillStyle = '#eee';
+    g.shadowColor = 'rgba(0,0,0,.9)'; g.shadowBlur = 4; g.shadowOffsetY = 1;
+    g.fillText(sub, cx, y + 26); g.restore();
+  }
+  if (cv === $('stack')) { const z = $('stackZ').getContext('2d'); z.imageSmoothingEnabled = false; z.drawImage(cv, 0, 0, 840, 400); }
+}
+/* === 按像素导出 ===
+   每个元素先在透明画布上按实验台里的正常尺寸画好（这样光晕比例和预览一致），
+   裁掉透明边，再等比缩进 N×N 正方形居中。缩小用逐级减半，避免一次缩太多发糊/锯齿。 */
+const EX_SIZES = [40, 45, 50, 55, 60];
+function itemCanvas(kind) {
+  const P = PRESETS[preset.value], amt = +document.getElementById('amt').value, red = preset.value === 'red';
+  const pad = 60, wrap = (mask, draw) => {
+    const c = document.createElement('canvas'); c.width = mask.width + pad * 2; c.height = mask.height + pad * 2;
+    draw(c.getContext('2d')); return c;
+  };
+  if (kind === 'stack') { const c = document.createElement('canvas'); c.width = 600; c.height = 300; renderStack(c, false); return c; }
+  if (kind === 'text') { const t = red ? textMask(['СВЕРХ', 'ЧЕЛОВЕК'], '"Arial Black", Impact, sans-serif', 30, 27) : textMask(['EVERY DAY', 'IS NIGHT'], '"Arial Black", Impact, sans-serif', 30, 27);
+    return wrap(t.c, g => neon(g, t.c, pad, pad, P, amt, t.bands)); }
+  if (kind === 'zh') { const z = textMask(['超人之神 炫目之光'], '"Microsoft YaHei", sans-serif', 26, 30);
+    return wrap(z.c, g => neon(g, z.c, pad, pad, P, amt, z.bands.map(([a, b]) => [a - 4, b + 4]))); }
+  let m;
+  if (kind === 'rings') m = ringsMask(46);
+  else if (kind === 'icon') m = red ? skullMask() : netMask();
+  else if (kind === 'upload') { if (!upload) return null; m = document.createElement('canvas'); const s = Math.min(1, 200 / Math.max(upload.width, upload.height)); m.width = Math.round(upload.width * s); m.height = Math.round(upload.height * s); m.getContext('2d').drawImage(upload, 0, 0, m.width, m.height); }
+  return wrap(m, g => neon(g, m, pad, pad, P, amt));
+}
+// 透明边裁切：含外光时按 alpha>6 算外框；不含时按亮度较高的字身算（光晕会被切掉一部分）
+function trimBox(c, withGlow) {
+  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+    const i = (y * c.width + x) * 4, on = withGlow ? d[i + 3] > 40 :   // >6 会把极淡的外辉光也算进去，图标在 40px 里只剩一半大 (d[i + 3] > 200 && d[i] + d[i + 1] + d[i + 2] > 450);
+    if (on) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  return x1 < 0 ? null : [x0, y0, x1 - x0 + 1, y1 - y0 + 1];
+}
+function fitSquare(src, box, N, padPx, black) {
+  let [sx, sy, sw, sh] = box, cur = document.createElement('canvas');
+  cur.width = sw; cur.height = sh; cur.getContext('2d').drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh);
+  const inner = Math.max(1, N - padPx * 2), k = Math.min(inner / sw, inner / sh);
+  const tw = Math.max(1, Math.round(sw * k)), th = Math.max(1, Math.round(sh * k));
+  while (cur.width / 2 > tw && cur.height / 2 > th) {          // 逐级减半
+    const n = document.createElement('canvas'); n.width = Math.ceil(cur.width / 2); n.height = Math.ceil(cur.height / 2);
+    const g = n.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(cur, 0, 0, n.width, n.height); cur = n;
+  }
+  const out = document.createElement('canvas'); out.width = out.height = N;
+  const g = out.getContext('2d');
+  if (black) { g.fillStyle = '#000'; g.fillRect(0, 0, N, N); }
+  g.imageSmoothingQuality = 'high'; g.drawImage(cur, 0, 0, cur.width, cur.height, Math.round((N - tw) / 2), Math.round((N - th) / 2), tw, th);
+  return out;
+}
+let exUrls = [];
+function runExport() {
+  const $ = id => document.getElementById(id), box = $('exOut');
+  exUrls.forEach(u => URL.revokeObjectURL(u)); exUrls = []; box.innerHTML = '';
+  const kind = $('exItem').value, src = itemCanvas(kind);
+  if (!src) { $('exNote').textContent = '还没上传图标：先在最上面「上传白色/任意 PNG 图标」选一张。'; return; }
+  const bb = trimBox(src, $('exGlow').checked); if (!bb) return;
+  const sizes = EX_SIZES.slice(); const cu = +$('exCustom').value; if (cu >= 8) sizes.push(cu);
+  const padPx = Math.max(0, +$('exPad').value || 0), black = $('exBg').value === 'black';
+  const name = `neon_${preset.value}_${kind}`;
+  sizes.forEach(N => {
+    const c = fitSquare(src, bb, N, padPx, black);
+    const cell = document.createElement('div'); cell.style.textAlign = 'center';
+    cell.innerHTML = `<div style="font-size:12px;color:#aaa;margin-bottom:4px">${N}×${N}</div>`;
+    c.toBlob(b => {
+      const url = URL.createObjectURL(b); exUrls.push(url);
+      // 真正的 <img>（blob 地址）：手机上长按就有「保存图片」；下面的放大图只给眼睛看
+      const im = new Image(); im.src = url; im.width = N; im.height = N; im.alt = `${name}_${N}.png`;
+      im.style.cssText = 'image-rendering:auto;background:repeating-conic-gradient(#444 0 25%,#2a2a2a 0 50%) 0 0/8px 8px;display:block;margin:0 auto';
+      const big = new Image(); big.src = url; big.width = big.height = 120; big.style.cssText = 'image-rendering:pixelated;display:block;margin:6px auto 0;background:repeating-conic-gradient(#444 0 25%,#2a2a2a 0 50%) 0 0/12px 12px';
+      const a = document.createElement('a'); a.href = url; a.download = `${name}_${N}x${N}.png`; a.textContent = '下载';
+      a.style.cssText = 'display:inline-block;margin-top:6px;font-size:12px;color:#9cf';
+      cell.append(im, big, a);
+    }, 'image/png');
+    box.appendChild(cell);
+  });
+  $('exNote').textContent = `原图裁切后 ${bb[2]}×${bb[3]} px，等比缩进正方形、居中${black ? '、黑底' : '、透明底'}。手机：长按上面小图（实际像素那张）→ 保存图片；电脑：点「下载」。放大图只用来看清细节。`;
+}
+['exItem', 'exBg', 'exPad', 'exCustom', 'exGlow'].forEach(id => document.getElementById(id).oninput = runExport);
+const render0 = render;
+render = function () { render0(); renderStack(); if (window.runExport) runExport(); };
+['s1','z1','s2','z2','s3','z3','ov','burn','al','sub','gsz'].forEach(id => document.getElementById(id).oninput = render);
+['preset','amt','bg'].forEach(id => document.getElementById(id).oninput = render);
+document.getElementById('up').onchange = e => { const im = new Image(); im.onload = () => { upload = im; render(); }; im.src = URL.createObjectURL(e.target.files[0]); };
+document.fonts.ready.then(render); render();
+</script>
