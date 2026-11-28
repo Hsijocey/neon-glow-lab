@@ -428,7 +428,7 @@ function renderStack(cv, withBg = true) {
 /* === 按像素导出 ===
    每个元素先在透明画布上按实验台里的正常尺寸画好（这样光晕比例和预览一致），
    裁掉透明边，再等比缩进 N×N 正方形居中。缩小用逐级减半，避免一次缩太多发糊/锯齿。 */
-const EX_SIZES = [55, 60, 70, 80, 90];   // 用户 2026-11-28：50 及以下不要，加 70/80/90
+const EX_SIZES = [55, 60, 70, 80, 90, 100, 120];   // 用户 2026-11-28：50 及以下不要，加 70/80/90；后来又加 100/120
 function itemCanvas(kind) {
   const P = getP(), amt = +document.getElementById('amt').value, red = preset.value === 'red';
   const pad = 60, wrap = (mask, draw) => {
