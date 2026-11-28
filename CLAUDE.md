@@ -18,13 +18,14 @@ C:\Users\Lyu\ClaudeAgent\tools\mingit\cmd\git.exe commit -am "..." ; C:\Users\Ly
 - 预设「青」：量自 `psd-look/wburns`（WBurns.psd 荧光国徽：字身颜色叠加白、外发光 滤色 #0AD6E8 8px；实测字身 243,255,255、近光晕 88,234,243）。`PRESETS.cyan`、`STACK.cyan`（后排压深青）、参考图 `glowref/13.png`（PSD 成品里的国徽裁图）。叠字暗缝颜色改成按预设 `seamRGB`（青用深青，红/金仍是暖棕）。
 - 上传图片以前只出现在预览里，导出区默认停在「叠字」，用户以为不能导出。现在：上传后导出区自动切到「上传的图标」并滚过去，旁边有「导出这张」按钮；「去纯色底」默认开：没透明通道的图（JPG、白/黑底）按四角平均色抠底（色差 <30 透明，30–70 渐变）。已在浏览器验证白底 JPG → 55–90px 透明 PNG（四角 alpha 0）。
 
-## 青色调色栏（黑白素材 → W.Burns 青色调）
-- 用户给了同一张 W.Burns 图的黑白版和彩色版（`psd-look/wburns/colorize/user_gray.png`、`user_color.png`），ORB+ECC 对齐到缩放 1.000、相关 0.999（黑白版就是彩色版去色）。
-- 模型（`psd-look/wburns/colorize/fit_pair5.py` → `teal_model.json`，网页里的 `TEAL_BASE` / `TEAL_GLOW` 各 256×3）：`RGB = BASE[L] + smooth × GLOW[L]`，BASE 只用有纹理的像素（人像/金属/字）拟合，GLOW 只用平滑像素（光晕）拟合；smooth = exp(-局部标准差/0.04)，窗口 ≈ 长边 0.18%。另有「青色强度」k（相对自身灰度的色偏倍数）。
-- 和彩色原图对比：脸 R/G 0.66 vs 0.63、衬衫 0.68 vs 0.66、光晕 0.94 vs 0.92、手 0.57 vs 0.65；最暗的金属原图更中性（差几个色阶）。注意：PSD 成品本身的暗部比用户这张彩色截图更青（PSD 里人像和徽章同亮度颜色几乎一样）。
-- 透明背景保留；导出原尺寸或指定宽度（逐级减半缩小）。
-- 加了红/金（用户：「再加金色红色同样打光特效」）：红 = `psd-look/wburns/colorize/fit_grade.py` 从 `refs/p399` 成品拟合（gray = 成品亮度，同样 BASE 纹理像素 / GLOW 平滑像素）；Trump 那张实测也是红橙（中间调 186/107/83），参考里没有真正的金 → 金 = 红色那套曲线色相转到 38°、每档亮度不变、色偏 ×1.5（`make_gold.py`）。表 `RED_*` / `GOLD_*`，下拉 `tlTone`，`tlHue` 色相微调 ±30°（`tlRot`：HLS 转色相后拉回原亮度，结果按 tone+hue 缓存）。预览 `psd-look/wburns/colorize/grades_preview.png`。
-
+## 按 PSD 上色栏（2026-11-28 重做，替换了原来的「青色调色栏」）
+- 用户否决了旧做法（把黑白/彩色同图拟合成 256 级查表 `TEAL_*`/`RED_*`/`GOLD_*`，「你就是加了一个一键上色，没看 PSD 怎么对每个素材上色」），要求「按 PSD 重建」。旧表和 `tlColorize` 已删掉。
+- 代码在 `psdgrade.js`（独立 IIFE，`window.psdGrade` 调试口：`lights` / `face` / `run()` / `render()`），LUT 数据 `psdgrade_luts.js`（Photoshop 自带的 Fuji ETERNA 250D 21³、TealOrangePlusContrast 17³，16 位 base64）。Python 原型和所有核对脚本在 `psd-look/refs/`：`grade_extract.py`（导出调色层参数/蒙版/LUT）、`grade_engine.py`（PS 混合模式、渐变填充/映射、LUT、自然饱和度、黑白）、`psd_colorize.py`（通用流程）、`grade_curvecheck.py` / `rig_check.py` / `rig_check2.py`（逐层核对）。
+- PSD 的真实做法（四份共同）：素材先去色 → 发光体（荧光国徽 / glow / 火光）复制几份、高斯 15px、剪贴到各素材上（叠加 / 颜色 / 线性减淡，W.Burns 人像 125/125/158/105/110、放大 1.48/1.12/1.48/1.83/2.11；pc09 176/115/102/110 不放大）→ 顶层调色。青：只有 ETERNA 40%；红（p399）/铜（Trump）：渐变填充深紫→透明 30%（柔光 / 叠加）→ 渐变映射 15% → 渐变填充 → TealOrange 40% → 红→橙渐变映射叠加 100%（手绘蒙版）→ 自然饱和度 → 加深减淡柔光 33% → ETERNA 40%。
+- 核对：用 PSD 真实光源副本像素，W.Burns 人像/徽章/文字色差 1.1/3.1/5.2，pc09 1.7；红色调色栈在灰像素上 1.4–1.5。W.Burns 带蒙版的两层副本（158、110）蒙版是「把强光挡在脸上」→ 网页「脸部保护区」。拍平灰图 + 自动光源：W.Burns 6.7、Trump 12.6、p399 19.9（差在作者手绘蒙版；蒙版强度 p399≈0.5、Trump≈0.35，各自预设，页面可调）。
+- 「成品灰图」模式（默认）：逐像素二分反推打光前灰度，使输出亮度 = 输入灰度（只上色）；「未打光原图」= 直接按 PSD 叠光。发光体本身着色只在光源圈内（否则亮皮肤会被当成光染青）。纯色底：四角同色时从边框泛洪（色差 <7）→ 保留原样 / 变透明 / 一起上色。
+- JS 与 Python 逐像素一致（`_test/` 本地测试图，不提交）：红/铜最大差 2–3 级，青平均差 <1（光晕边缘个别像素差到 30–55，盒式模糊近似高斯造成）。862×706 一次 1.2–2.3 s；低分辨率（长边 ≤256）算光源副本/蒙版再双线性取样。
+- 金：参考 PSD 里没有金色，是红色流程把渐变映射换成 (255,140,0)→(255,214,80)，页面上已注明。
 ## 艺术字栏（2026-11-28，页面下半「艺术字」）
 - 来源：用户的 `Downloads\2023-02-03_economic_boom.psd`（64×64，只复原其中 Group 3 的 ℛℳ 金属花体字，火箭/火焰不管）。拆解与拟合脚本在 `psd-look/boom/`（`rm_render.py` 是 numpy 版，网页 `artRender` 与它逐像素一致，均差 <1 级）。
 - 字形：PSD 里的字是栅格化的智能对象（122×63，`art/rm_glyph.png`），没有字体信息。R 与 Cambria Math 的 ℛ 重合 0.88，M 不是同一字体 → 默认直接用原字形；「自己输入」用 Cambria Math 花体（A–Z/a–z 自动转数学花体码位），没装 Cambria 的设备退到 STIX Two Math / serif。
