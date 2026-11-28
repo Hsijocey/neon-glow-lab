@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>霓虹光效实验台 · 红 / 金</title>
+<title>霓虹光效实验台 · 红 / 金 / 青</title>
 <style>
   body { background:#1b1b1b; color:#ddd; font:14px system-ui, sans-serif; margin:16px; }
   h2 { font-size:15px; margin:18px 0 6px; color:#aaa; font-weight:600 }
@@ -13,12 +13,14 @@
   label { margin-right:14px }
   .note { color:#888; font-size:12px; max-width:900px; line-height:1.6 }
 </style>
-<h1 style="font-size:18px">霓虹光效实验台（红 = 粉红霓虹，金 = 柠檬金霓虹）</h1>
+<h1 style="font-size:18px">霓虹光效实验台（红 = 粉红霓虹，金 = 柠檬金霓虹，青 = W.Burns 荧光国徽）</h1>
 <div>
-  <label>预设 <select id="preset"><option value="red">红</option><option value="gold">金</option></select></label>
+  <label>预设 <select id="preset"><option value="red">红</option><option value="gold">金</option><option value="cyan">青（W.Burns 荧光国徽）</option></select></label>
   <label>强度 <input id="amt" type="range" min="0" max="2" step=".05" value="1"></label>
   <label>背景 <select id="bg"><option value="photo">暗照片</option><option value="black">纯黑</option></select></label>
   <label>上传白色/任意 PNG 图标 <input id="up" type="file" accept="image/*"></label>
+  <label title="JPG 或白底/黑底图片没有透明通道，会整块发光；勾上就按四个角的颜色把底色抠成透明"><input id="upKey" type="checkbox" checked> 去纯色底</label>
+  <button id="upGo" style="display:none">导出这张 ↓</button>
 </div>
 <h2>渲染结果（1×，下方 2× 放大）</h2>
 <div class="row"><canvas id="out" width="560" height="230"></canvas></div>
@@ -88,8 +90,10 @@
 const PRESETS = {
   red:  { top:'#f8dee2', mid:'#fa96a8', bot:'#fe6880', halo:'205,70,98',  bloom:'230,60,95',  core:'255,236,240' },
   gold: { top:'#f4e8be', mid:'#f2e596', bot:'#f0e462', halo:'214,140,44', bloom:'235,150,30', core:'255,250,225' },
+  // 青：量自 2026-04-04_WBurns.psd 的荧光国徽（字身颜色叠加白、外发光 滤色 #0AD6E8 8px）：字身 243,255,255，近光晕 88,234,243
+  cyan: { top:'#f6ffff', mid:'#e2fcfd', bot:'#b4f3f8', halo:'10,214,232', bloom:'10,214,232', core:'255,255,255', seamRGB:'0,28,34' },
 };
-const REFS = { red:['1','2','3','4'], gold:['5','6','7','8','9','10','11'] };
+const REFS = { red:['1','2','3','4'], gold:['5','6','7','8','9','10','11'], cyan:['13'] };
 
 /* 核心：把任意 alpha 形状（字、圆环、图标）变成霓虹。mask = 画好形状的 canvas（颜色不限，只用 alpha）。
    bands = [[y0,y1],...] 每一行字/每个图标的竖向范围，用来铺字面渐变；不给就用整张的范围。 */
@@ -143,7 +147,7 @@ function neon(dst, mask, x, y, P, amt = 1, bands, phase) {   // phase: 'bloom' �
     dst.drawImage(mask, x - OFF, y);
   }
   // 叠字的暗缝：只贴着字边很窄的一圈深色，前排字盖到后排字上时中间留一道细缝
-  if ((!phase || phase === 'body') && P.seam) { dst.shadowColor = 'rgba(40,14,0,' + P.seam + ')'; dst.shadowBlur = 1.5; dst.drawImage(mask, x - OFF, y); }
+  if ((!phase || phase === 'body') && P.seam) { dst.shadowColor = 'rgba(' + (P.seamRGB || '40,14,0') + ',' + P.seam + ')'; dst.shadowBlur = 1.5; dst.drawImage(mask, x - OFF, y); }
   dst.restore();
   if (phase === 'bloom' || phase === 'halo') return;
   dst.drawImage(fill, x, y);
@@ -224,6 +228,11 @@ const STACK = {
     [[0, '#fbf1db'], [.5, '#fceea4'], [1, '#fce964']],                       // 最前排
     [[0, '#faefdb'], [.3, '#f7e6b2'], [.5, '#f1d28a'], [.7, '#e3b15c'], [1, '#d08b37']],   // 后 1 排
     [[0, '#f6e6bf'], [.27, '#f1d59c'], [.45, '#eac178'], [.64, '#dfa957'], [.82, '#d08b3c'], [1, '#bd6c26']]  // 后 2 排
+  ],
+  cyan: [
+    [[0, '#f6ffff'], [.5, '#e2fcfd'], [1, '#b4f3f8']],
+    [[0, '#f2feff'], [.3, '#cdf7fa'], [.5, '#97ecf3'], [.7, '#58d9e6'], [1, '#2bbfd0']],
+    [[0, '#e9fcfe'], [.27, '#b6f1f6'], [.45, '#80e4ee'], [.64, '#4cd0df'], [.82, '#26b2c5'], [1, '#13929f']]
   ],
   red: [
     [[0, '#f8dee2'], [.5, '#fa96a8'], [1, '#fe6880']],
@@ -349,7 +358,29 @@ const render0 = render;
 render = function () { render0(); renderStack(); if (window.runExport) runExport(); };
 ['s1','z1','s2','z2','s3','z3','ov','burn','al','gsz'].forEach(id => document.getElementById(id).oninput = render);
 ['preset','amt','bg'].forEach(id => document.getElementById(id).oninput = render);
-document.getElementById('up').onchange = e => { const im = new Image(); im.onload = () => { upload = im; render(); }; im.src = URL.createObjectURL(e.target.files[0]); };
+/* 上传：没有透明通道的图（JPG、白底/黑底 PNG）按四个角的平均色把底抠透明（软过渡），否则整张会变成一块发光方块。
+   上传后导出区自动切到「上传的图标」并滚过去 —— 以前要自己去下拉框里找，用户以为只能预览不能导出（2026-11-28 反馈）。 */
+let upRaw = null;
+function prepUpload(im) {
+  const c = document.createElement('canvas'); c.width = im.naturalWidth || im.width; c.height = im.naturalHeight || im.height;
+  const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+  if (!document.getElementById('upKey').checked) return c;
+  const d = g.getImageData(0, 0, c.width, c.height), p = d.data, W = c.width, H = c.height;
+  let transp = 0; for (let i = 3; i < p.length; i += 4 * 7) if (p[i] < 250) transp++;
+  if (transp > p.length / 4 / 7 * 0.02) return c;               // 本来就有透明底
+  const k = Math.max(2, Math.round(Math.min(W, H) * 0.03)), cs = [];
+  [[0, 0], [W - k, 0], [0, H - k], [W - k, H - k]].forEach(([x0, y0]) => { for (let y = y0; y < y0 + k; y++) for (let x = x0; x < x0 + k; x++) { const i = (y * W + x) * 4; cs.push([p[i], p[i + 1], p[i + 2]]); } });
+  const bgc = [0, 1, 2].map(j => cs.reduce((s, v) => s + v[j], 0) / cs.length);
+  for (let i = 0; i < p.length; i += 4) {
+    const dd = Math.hypot(p[i] - bgc[0], p[i + 1] - bgc[1], p[i + 2] - bgc[2]);
+    p[i + 3] = Math.round(p[i + 3] * Math.min(1, Math.max(0, (dd - 30) / 40)));   // 差 <30 全透明，30–70 渐变
+  }
+  g.putImageData(d, 0, 0); return c;
+}
+function goExportUpload() { const s = document.getElementById('exItem'); s.value = 'upload'; runExport(); document.getElementById('exOut').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+document.getElementById('up').onchange = e => { const f = e.target.files[0]; if (!f) return; const im = new Image(); im.onload = () => { upRaw = im; upload = prepUpload(im); document.getElementById('upGo').style.display = ''; render(); goExportUpload(); }; im.src = URL.createObjectURL(f); };
+document.getElementById('upKey').onchange = () => { if (upRaw) { upload = prepUpload(upRaw); render(); } };
+document.getElementById('upGo').onclick = goExportUpload;
 document.fonts.ready.then(render); render();
 
 /* ===================== 艺术字：金属花体字（economic_boom.psd 的 Group 3 图层样式复原） =====================
