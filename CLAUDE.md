@@ -43,3 +43,10 @@ C:\Users\Lyu\ClaudeAgent\tools\mingit\cmd\git.exe commit -am "..." ; C:\Users\Ly
 - 外部脚本带 `?v=3` 防缓存，改了 js 记得把版本号加一。
 
 - 导出的长方形发光框（用户反馈）：trimBox 按透明度 >40 裁，框外更淡的外发光被一刀切成直边。cleanEdge() 先量框外最大透明度 T，把整张透明度按 T→T+60 smoothstep 收到 0，再 fitSquare；字身和紧光晕不受影响。导出尺寸现为 55/60/70/80/90/100/120。
+
+## 光照效果栏（2026-11-28，页面最底部，`lighting.js` + `lighting_presets.js`）
+- 用户要「1:1 复刻 PS 滤镜›渲染›光照效果」，重点是纹理 + 高度的立体感。做法：COM 驱动本机 **Photoshop 2021**（`research/ps_lighting/psrun.py`），用 `ActionDescriptor.fromStream` 喂 `lightFilterLightingEffects` 描述符（格式取自 `Presets/Lighting Effects/*.ple`，psd-tools 读写），逐个参数渲染对照图，再反推公式。
+- 坑：①`DialogModes.NO` 会静默忽略描述符、沿用上次设置 → 必须 `DialogModes.ALL` 打开对话框，旁边线程检测 PS 在前台时按回车（`psrun._presser`）；②灯的位置以 4×4 矩阵 `key3DMatrixData` 为准，X/Y/Z 字段不管用；③纹理通道是 Reference Name 的 `value` 字段，中文 PS 叫「无/红/绿/蓝」，写英文 None 会失败退回旧设置。
+- 公式（lighting.js 顶部有全文）：强度 mult = 界面/25；聚光 afpw = 1+0.6464(e^{0.032h}−1)，衰减 cos(π/2·(θ/45°)^afpw)；点光/无限光无距离衰减；漫反射 = 原色·N·L；反光 = 34/255·(光泽+100)/200·(N·H)²·mix(白,原色,(金属+100)/200)，相机在中心正上方 长边/2÷tan15°；环境 = 原色·环境/100·着色（不受曝光影响）；曝光 ×(1+E/100)；高度 k=0.39·高度，中心差分。预设 512 坐标 → 画布：中心对齐 × 宽/512（512×1024 一例不符，未深究）。
+- 核对：81 张单参数图平均差 0.26 级（=取整误差）；17 预设套 817×622 照片平均差 0.33（网页 JS 版 0.02–0.77）；纹理高度 1–100 平均差 0.03–0.11。没做：锥角≠90°（PS 界面固定 90°）、「透明度」纹理（公式同 RGB 通道，没和 PS 对比）。
+- 研究脚本备份在 `research/ps_lighting/`（参考图在 `_test/le/out/`，不提交）。

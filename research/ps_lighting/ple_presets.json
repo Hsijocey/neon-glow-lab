@@ -1,0 +1,1960 @@
+{
+ "2 O'clock Spotlight": {
+  "k3DLights": [
+   {
+    "Nm  ": "Spot Light 1\u0000",
+    "Rd  ": 0.9882352948188782,
+    "Grn ": 0.9764705896377563,
+    "Bl  ": 0.9137254953384399,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 0.711249828338623,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 12.277318000793457,
+    "key3DMatrix": {
+     "key3DMatrixData": "Zl!?Zl!?ß²ç¾\u0000\u0000\u0000\u0000Vt1¿QE8?ïö\u0017=\u0000\u0000\u0000\u0000 Á²>£¡>Ü\u0016d?\u0000\u0000\u0000\u0000ÃgýC\u0003EèC¼élC"
+    },
+    "X   ": 506.8106384277344,
+    "Y   ": 464.5391540527344,
+    "Z   ": 236.91302490234375,
+    "tarx": 503.3193054199219,
+    "tary": 461.6361999511719,
+    "tarz": 228.00328063964844,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -2.384455680847168,
+     "key3DYAngle": 26.90654182434082,
+     "key3DZAngle": -44.999996185302734
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": -67,
+  "Mtrl": -58,
+  "Exps": 0,
+  "AmbB": 20,
+  "AmbC": {
+   "Rd  ": 255.0,
+   "Grn ": 254.0,
+   "Bl  ": 199.0
+  },
+  "BmpA": 10,
+  "BmpC": [
+   "None\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328573564.768082
+ },
+ "Blue Omni": {
+  "k3DLights": [
+   {
+    "Nm  ": "Point Light 1\u0000",
+    "Rd  ": 0.003921568859368563,
+    "Grn ": 0.4431372582912445,
+    "Bl  ": 0.9882352948188782,
+    "hots": 0.0,
+    "FlOf": 0.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 3.4312500953674316,
+    "Type": 2,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": false,
+    "afpw": 1.0,
+    "key3DMatrix": {
+     "key3DMatrixData": "\u0000\u0000?\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?\u0000\u0000\u0000\u0000¦{C\u0000\u0000Cú'ÕB"
+    },
+    "X   ": 262.96600341796875,
+    "Y   ": 256.0,
+    "Z   ": 106.57807922363281,
+    "tarx": 262.96600341796875,
+    "tary": 256.0,
+    "tarz": 105.57807922363281,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -0.0,
+     "key3DYAngle": -0.0,
+     "key3DZAngle": -0.0
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": 71,
+  "Mtrl": 35,
+  "Exps": 46,
+  "AmbB": -37,
+  "AmbC": {
+   "Rd  ": 255.0,
+   "Grn ": 255.0,
+   "Bl  ": 255.0
+  },
+  "BmpA": 10,
+  "BmpC": [
+   "None\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328576332.627857
+ },
+ "Circle Of Light": {
+  "k3DLights": [
+   {
+    "Nm  ": "Spot Light 1\u0000",
+    "Rd  ": 0.9843137264251709,
+    "Grn ": 0.9921568632125854,
+    "Bl  ": 0.8235294222831726,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 4.03125,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 1.202172040939331,
+    "key3DMatrix": {
+     "key3DMatrixData": "\u0005ì4?\u0005ì4?ÇV\u0006½\u0000\u0000\u0000\u0000Ý\u0018¿Îæ\u001e?7\u0012\u0002?\u0000\u0000\u0000\u0000ÊEÂ>|Ò­¾wU\\?\u0000\u0000\u0000\u0000`QCyÜ\u0017C\n+B"
+    },
+    "X   ": 209.50927734375,
+    "Y   ": 151.86122131347656,
+    "Z   ": 42.760292053222656,
+    "tarx": 205.7148895263672,
+    "tary": 155.2561798095703,
+    "tarz": 34.15350341796875,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -30.554908752441406,
+     "key3DYAngle": 1.8795009851455688,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 2\u0000",
+    "Rd  ": 0.0,
+    "Grn ": 0.0,
+    "Bl  ": 0.9960784316062927,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 4.03125,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 1.8248100280761719,
+    "key3DMatrix": {
+     "key3DMatrixData": "é\u0017\u001b?é\u0017\u001b?ó\u0003\u0004¿\u0000\u0000\u0000\u0000æ\u00045¿\u0000\u00055?\u0000\u0000ô5\u0000\u0000\u0000\u0000ä²º>²º>ÐU[?\u0000\u0000\u0000\u0000\u0019ØºC\u001bôXCF@/B"
+    },
+    "X   ": 373.6882629394531,
+    "Y   ": 216.9535369873047,
+    "Z   ": 43.812767028808594,
+    "tarx": 370.04180908203125,
+    "tary": 213.30711364746094,
+    "tarz": 35.24498748779297,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -0.00012157217133790255,
+     "key3DYAngle": 31.043270111083984,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 3\u0000",
+    "Rd  ": 0.95686274766922,
+    "Grn ": 0.9882352948188782,
+    "Bl  ": 0.0117647061124444,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 3.5512499809265137,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 1.0704584121704102,
+    "key3DMatrix": {
+     "key3DMatrixData": "Í\u0017?Í\u0017?íþ\u000b?\u0000\u0000\u0000\u0000ü\u0007/¿¿h:?à\u0013E½\u0000\u0000\u0000\u0000}vÚ¾ÇÙ°¾²ùU?\u0000\u0000\u0000\u0000\u0017£ÄBh\u0013C\u0015B"
+    },
+    "X   ": 98.31853485107422,
+    "Y   ": 306.151611328125,
+    "Z   ": 37.38427734375,
+    "tarx": 102.58538818359375,
+    "tary": 309.605712890625,
+    "tarz": 29.025863647460938,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 3.294558048248291,
+     "key3DYAngle": -33.15176773071289,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 4\u0000",
+    "Rd  ": 0.9960784316062927,
+    "Grn ": 0.007843137718737125,
+    "Bl  ": 0.007843137718737125,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 2.03125,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 1.0,
+    "key3DMatrix": {
+     "key3DMatrixData": "'~4?'~4?q\u0018=\u0000\u0000\u0000\u0000ò6\u0019¿74&?üOð¾\u0000\u0000\u0000\u0000ÄÂ¾£\u0013>Á4a?\u0000\u0000\u0000\u0000R>C°GÂCÙòdB"
+    },
+    "X   ": 304.48687744140625,
+    "Y   ": 388.56005859375,
+    "Z   ": 57.23715591430664,
+    "tarx": 308.2909240722656,
+    "tary": 385.7070007324219,
+    "tarz": 48.44004440307617,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 28.08165740966797,
+     "key3DYAngle": -4.371237277984619,
+     "key3DZAngle": -44.999996185302734
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": 0,
+  "Mtrl": -100,
+  "Exps": 0,
+  "AmbB": 6,
+  "AmbC": {
+   "Rd  ": 255.0,
+   "Grn ": 255.0,
+   "Bl  ": 255.0
+  },
+  "BmpA": 10,
+  "BmpC": [
+   "None\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328573915.82571
+ },
+ "Crossing Down": {
+  "k3DLights": [
+   {
+    "Nm  ": "Spot Light 1\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 1.4312500953674316,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 16.4130859375,
+    "key3DMatrix": {
+     "key3DMatrixData": "ß4?ß4?Õ½\u0000\u0000\u0000\u0000\u0010T\u0019¿Tµ\t?RÝ\u0017¿\u0000\u0000\u0000\u00009Â¾rì>{@M?\u0000\u0000\u0000\u0000èULÂÖu\u001dDÍ4\u0010C"
+    },
+    "X   ": -51.083892822265625,
+    "Y   ": 629.8411865234375,
+    "Z   ": 144.2062530517578,
+    "tarx": -47.290435791015625,
+    "tary": 625.2230834960938,
+    "tarz": 136.1885986328125,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 36.49749755859375,
+     "key3DYAngle": 4.159777641296387,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 2\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 1.4312500953674316,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 16.4130859375,
+    "key3DMatrix": {
+     "key3DMatrixData": "Ä\u0012?Ä\u0012?2D\u0016¿\u0000\u0000\u0000\u0000#\u0018C¿Ñ·\"?Tü½\u0000\u0000\u0000\u0000×Þ>¾\u0004?¾ÖL?\u0000\u0000\u0000\u0000gZêC\u0016@#Dh\rC"
+    },
+    "X   ": 468.7062683105469,
+    "Y   ": 653.0013427734375,
+    "Z   ": 141.40821838378906,
+    "tarx": 465.68145751953125,
+    "tary": 647.8219604492188,
+    "tarz": 133.40670776367188,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 8.763283729553223,
+     "key3DYAngle": 35.94285583496094,
+     "key3DZAngle": -44.999996185302734
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": -79,
+  "Mtrl": 100,
+  "Exps": 0,
+  "AmbB": 11,
+  "AmbC": {
+   "Rd  ": 255.0,
+   "Grn ": 255.0,
+   "Bl  ": 255.0
+  },
+  "BmpA": 20,
+  "BmpC": [
+   "Layer 0 copy Transparency\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328573964.72008
+ },
+ "Crossing": {
+  "k3DLights": [
+   {
+    "Nm  ": "Spot Light 1\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 1.4312500953674316,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 6.213606834411621,
+    "key3DMatrix": {
+     "key3DMatrixData": "õ~4?õ~4?\u0006¡=\u0000\u0000\u0000\u0000y\u0019¿_0\t?\u0014\u0018?\u0000\u0000\u0000\u0000\u0011Á>\u0016Ëí¾\u0002M?\u0000\u0000\u0000\u0000Ä×\fDv\u0010óÂ¯p\u000fC"
+    },
+    "X   ": 563.371337890625,
+    "Y   ": -121.53215026855469,
+    "Z   ": 143.44017028808594,
+    "tarx": 559.5900268554688,
+    "tary": -116.88774871826172,
+    "tarz": 135.4319610595703,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -36.56867980957031,
+     "key3DYAngle": -4.358148574829102,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 2\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 1.4312500953674316,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 6.213606834411621,
+    "key3DMatrix": {
+     "key3DMatrixData": "\u001f^\u0012?\u001f^\u0012?ó \u0016?\u0000\u0000\u0000\u0000àB¿0\u001d#?%ëö=\u0000\u0000\u0000\u0000\u0016¨¾½O\u0004¿\\®L?\u0000\u0000\u0000\u0000ÁO\u0007Aõ©\u001eÃ1ê\fC"
+    },
+    "X   ": 8.456971168518066,
+    "Y   ": -158.6638946533203,
+    "Z   ": 140.91481018066406,
+    "tarx": 11.516670227050781,
+    "tary": -153.4954833984375,
+    "tarz": 132.91944885253906,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -8.575288772583008,
+     "key3DYAngle": -36.0430793762207,
+     "key3DZAngle": -44.999996185302734
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": 1400,
+  "Mtrl": 100,
+  "Exps": 0,
+  "AmbB": 100,
+  "AmbC": {
+   "Rd  ": 0.0,
+   "Grn ": 0.0,
+   "Bl  ": 0.0
+  },
+  "BmpA": 10,
+  "BmpC": [
+   "\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328573998.770187
+ },
+ "Default": {
+  "k3DLights": [
+   {
+    "Nm  ": "Spot Light 1\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 1,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 1.0,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 3.0,
+    "key3DMatrix": {
+     "key3DMatrixData": "¹\u001b\u000f?¹\u001b\u000f?wÄ\u001c¿\u0000\u0000\u0000\u0000ó\u00045¿ó\u00045?\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000à³Ý>à³Ý>¼bJ?\u0000\u0000\u0000\u0000¾÷½C¾÷½Cï\u00045B"
+    },
+    "X   ": 379.93548583984375,
+    "Y   ": 379.93548583984375,
+    "Z   ": 45.254817962646484,
+    "tarx": 375.6053466796875,
+    "tary": 375.6053466796875,
+    "tarz": 37.34912872314453,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -0.0,
+     "key3DYAngle": 37.761268615722656,
+     "key3DZAngle": -44.999996185302734
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": 0,
+  "Mtrl": 0,
+  "Exps": 0,
+  "AmbB": 0,
+  "AmbC": {
+   "Rd  ": 255.0,
+   "Grn ": 255.0,
+   "Bl  ": 255.0
+  },
+  "BmpA": 0,
+  "BmpC": [
+   "None\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328573532.182988
+ },
+ "Five Lights Down": {
+  "k3DLights": [
+   {
+    "Nm  ": "Spot Light 1\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 4.03125,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 4.7615203857421875,
+    "key3DMatrix": {
+     "key3DMatrixData": "×\u0015\u0016?×\u0015\u0016?\b \u000f¿\u0000\u0000\u0000\u0000¶cO¿Ü:Ù>ê'Ï¾\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000,¬0?C9?\u0000\u0000\u0000\u00009ÏsB7\u0011ãC¨A"
+    },
+    "X   ": 60.95236587524414,
+    "Y   ": 454.1344909667969,
+    "Z   ": 16.690750122070312,
+    "tarx": 60.95236587524414,
+    "tary": 447.23321533203125,
+    "tarz": 9.453868865966797,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 29.20879364013672,
+     "key3DYAngle": 33.992366790771484,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 2\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 4.03125,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 4.7615203857421875,
+    "key3DMatrix": {
+     "key3DMatrixData": "T!\u0016?T!\u0016?î\u0007\u000f¿\u0000\u0000\u0000\u0000f[O¿ÕdÙ>,\u001dÏ¾\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00000?<Y9?\u0000\u0000\u0000\u0000Aþ\u001aC¬\u000fãCwÜA"
+    },
+    "X   ": 154.99317932128906,
+    "Y   ": 454.1224365234375,
+    "Z   ": 16.857648849487305,
+    "tarx": 154.99317932128906,
+    "tary": 447.224609375,
+    "tarz": 9.617469787597656,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 29.192733764648438,
+     "key3DYAngle": 33.96696090698242,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 3\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 4.03125,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 4.7615203857421875,
+    "key3DMatrix": {
+     "key3DMatrixData": "åJ\u0016?åJ\u0016?°\u000e¿\u0000\u0000\u0000\u0000F=O¿òüÙ>ÞõÎ¾\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00000C0?§9?\u0000\u0000\u0000\u0000\\|C)ÅäCêðA"
+    },
+    "X   ": 252.51702880859375,
+    "Y   ": 457.5403137207031,
+    "Z   ": 18.242633819580078,
+    "tarx": 252.51702880859375,
+    "tary": 450.6550598144531,
+    "tarz": 10.990509033203125,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 29.134458541870117,
+     "key3DYAngle": 33.87486267089844,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 4\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 4.03125,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 4.7615203857421875,
+    "key3DMatrix": {
+     "key3DMatrixData": "\n\u0016?\n\u0016?7\u000f¿\u0000\u0000\u0000\u0000ÔkO¿â\u0011Ù>Y2Ï¾\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000KÂ0?.9?\u0000\u0000\u0000\u0000;\u0005¯CÐäCz7A"
+    },
+    "X   ": 350.0408630371094,
+    "Y   ": 457.6290588378906,
+    "Z   ": 16.527088165283203,
+    "tarx": 350.0408630371094,
+    "tary": 450.72442626953125,
+    "tarz": 9.293426513671875,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 29.22445297241211,
+     "key3DYAngle": 34.01717758178711,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 5\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 4.03125,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 4.7615203857421875,
+    "key3DMatrix": {
+     "key3DMatrixData": "F!\u0016?F!\u0016?\t\b\u000f¿\u0000\u0000\u0000\u0000o[O¿¤dÙ>9\u001dÏ¾\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u00000?#Y9?\u0000\u0000\u0000\u0000GÈßCQæCwÜA"
+    },
+    "X   ": 447.5646667480469,
+    "Y   ": 461.0884094238281,
+    "Z   ": 16.857648849487305,
+    "tarx": 447.5646667480469,
+    "tary": 454.1905822753906,
+    "tarz": 9.617485046386719,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 29.192808151245117,
+     "key3DYAngle": 33.96706771850586,
+     "key3DZAngle": -44.999996185302734
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": 0,
+  "Mtrl": 0,
+  "Exps": 0,
+  "AmbB": 10,
+  "AmbC": {
+   "Rd  ": 255.0,
+   "Grn ": 255.0,
+   "Bl  ": 255.0
+  },
+  "BmpA": 10,
+  "BmpC": [
+   "None\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328574184.000812
+ },
+ "Five Lights Up": {
+  "k3DLights": [
+   {
+    "Nm  ": "Spot Light 1\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 4.03125,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 4.7615203857421875,
+    "key3DMatrix": {
+     "key3DMatrixData": "\u0016á\u0015?\u0016á\u0015?m\u000f?\u0000\u0000\u0000\u0000ØO¿rzØ>XÏ>\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000â\u00131¿à8?\u0000\u0000\u0000\u0000çÞBYBt~A"
+    },
+    "X   ": 64.43535614013672,
+    "Y   ": 64.77802276611328,
+    "Z   ": 15.903450012207031,
+    "tarx": 64.43535614013672,
+    "tary": 71.69512176513672,
+    "tarz": 8.681693077087402,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -29.282268524169922,
+     "key3DYAngle": -34.108856201171875,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 2\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 4.03125,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 4.7615203857421875,
+    "key3DMatrix": {
+     "key3DMatrixData": "\u0016á\u0015?\u0016á\u0015?m\u000f?\u0000\u0000\u0000\u0000ØO¿rzØ>XÏ>\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000â\u00131¿à8?\u0000\u0000\u0000\u0000Aþ\u001aCYBt~A"
+    },
+    "X   ": 154.99317932128906,
+    "Y   ": 64.77802276611328,
+    "Z   ": 15.903450012207031,
+    "tarx": 154.99317932128906,
+    "tary": 71.69512176513672,
+    "tarz": 8.681693077087402,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -29.282268524169922,
+     "key3DYAngle": -34.108856201171875,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 3\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 4.03125,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 4.7615203857421875,
+    "key3DMatrix": {
+     "key3DMatrixData": "'\u0016?'\u0016?¸9\u000e?\u0000\u0000\u0000\u0000¶\u0012O¿\u001aõ×>¼Ñ>\u0000\u0000\u0000\u0000aPÕ;\u0004³0¿-;9?\u0000\u0000\u0000\u0000S½Cw°B\u0013\rA"
+    },
+    "X   ": 259.4790954589844,
+    "Y   ": 64.84465789794922,
+    "Z   ": 17.381383895874023,
+    "tarx": 259.41400146484375,
+    "tary": 71.7469711303711,
+    "tarz": 10.145792007446289,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -29.516263961791992,
+     "key3DYAngle": -33.74985885620117,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 4\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 4.03125,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 4.7615203857421875,
+    "key3DMatrix": {
+     "key3DMatrixData": "b×\u0015?b×\u0015?¯¢\u000f?\u0000\u0000\u0000\u0000ÚO¿\u001cWØ>ZaÏ>\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000ä&1¿MÎ8?\u0000\u0000\u0000\u0000\rÃ°C}B®\u0013|A"
+    },
+    "X   ": 353.5238342285156,
+    "Y   ": 64.7685317993164,
+    "Z   ": 15.754804611206055,
+    "tarx": 353.5238342285156,
+    "tary": 71.68852996826172,
+    "tarz": 8.535825729370117,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -29.295738220214844,
+     "key3DYAngle": -34.1302490234375,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 5\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 4.03125,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 4.7615203857421875,
+    "key3DMatrix": {
+     "key3DMatrixData": "b×\u0015?b×\u0015?¯¢\u000f?\u0000\u0000\u0000\u0000ÚO¿\u001cWØ>ZaÏ>\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000ä&1¿MÎ8?\u0000\u0000\u0000\u0000\u0019áC}B®\u0013|A"
+    },
+    "X   ": 451.0476379394531,
+    "Y   ": 64.7685317993164,
+    "Z   ": 15.754804611206055,
+    "tarx": 451.0476379394531,
+    "tary": 71.68852996826172,
+    "tarz": 8.535825729370117,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -29.295738220214844,
+     "key3DYAngle": -34.1302490234375,
+     "key3DZAngle": -44.999996185302734
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": 0,
+  "Mtrl": 0,
+  "Exps": 50,
+  "AmbB": 10,
+  "AmbC": {
+   "Rd  ": 255.0,
+   "Grn ": 255.0,
+   "Bl  ": 255.0
+  },
+  "BmpA": 10,
+  "BmpC": [
+   "None\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328574291.128572
+ },
+ "Flashlight": {
+  "k3DLights": [
+   {
+    "Nm  ": "Point Light 1\u0000",
+    "Rd  ": 0.9882352948188782,
+    "Grn ": 0.9764705896377563,
+    "Bl  ": 0.9137254953384399,
+    "hots": 0.0,
+    "FlOf": 0.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 1.8712501525878906,
+    "Type": 2,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": false,
+    "afpw": 1.0,
+    "key3DMatrix": {
+     "key3DMatrixData": "\u0000\u0000?\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?\u0000\u0000\u0000\u0000\u001eµCÆnC\u0011OqB"
+    },
+    "X   ": 273.41497802734375,
+    "Y   ": 238.58505249023438,
+    "Z   ": 60.327213287353516,
+    "tarx": 273.41497802734375,
+    "tary": 238.58505249023438,
+    "tarz": 59.327213287353516,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -0.0,
+     "key3DYAngle": -0.0,
+     "key3DZAngle": -0.0
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": -100,
+  "Mtrl": -100,
+  "Exps": 0,
+  "AmbB": -23,
+  "AmbC": {
+   "Rd  ": 255.0,
+   "Grn ": 254.0,
+   "Bl  ": 199.0
+  },
+  "BmpA": 10,
+  "BmpC": [
+   "None\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328574319.421151
+ },
+ "Flood Light": {
+  "k3DLights": [
+   {
+    "Nm  ": "Spot Light 1\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 0.9960784316062927,
+    "Bl  ": 0.9921568632125854,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 1.4312500953674316,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 6.213606834411621,
+    "key3DMatrix": {
+     "key3DMatrixData": "rA$?rA$?f/×¾\u0000\u0000\u0000\u0000f[D¿\u0001g\t?s\u0001´¾\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\bF\f?Ý%V?\u0000\u0000\u0000\u0000\\|CäÓC`\u0013C"
+    },
+    "X   ": 252.51702880859375,
+    "Y   ": 423.7856750488281,
+    "Z   ": 147.50146484375,
+    "tarx": 252.51702880859375,
+    "tary": 418.3062438964844,
+    "tarz": 139.1363067626953,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 22.79621124267578,
+     "key3DYAngle": 24.85248565673828,
+     "key3DZAngle": -44.999996185302734
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": 0,
+  "Mtrl": 69,
+  "Exps": 0,
+  "AmbB": 8,
+  "AmbC": {
+   "Rd  ": 255.0,
+   "Grn ": 255.0,
+   "Bl  ": 255.0
+  },
+  "BmpA": 10,
+  "BmpC": [
+   "None\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328574354.852939
+ },
+ "Parallel Directional": {
+  "k3DLights": [
+   {
+    "Nm  ": "Infinite Light 1\u0000",
+    "Rd  ": 0.007843137718737125,
+    "Grn ": 0.125490203499794,
+    "Bl  ": 0.9843137264251709,
+    "hots": 0.0,
+    "FlOf": 0.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 3.9512500762939453,
+    "Type": 3,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": false,
+    "afpw": 1.0,
+    "key3DMatrix": {
+     "key3DMatrixData": "_\\1?\u0016ÕL¾_\\1?\u0000\u0000\u0000\u0000\fA\u0004¿VY\b?\u0004+?\u0000\u0000\u0000\u0000\\Ë\u0000¿R¿ù\u0004>\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+    },
+    "X   ": 0.0,
+    "Y   ": 0.0,
+    "Z   ": 0.0,
+    "tarx": 0.5031030178070068,
+    "tary": 0.8223810195922852,
+    "tarz": -0.26566293835639954,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -68.38265991210938,
+     "key3DYAngle": -43.85341262817383,
+     "key3DZAngle": 16.104625701904297
+    }
+   },
+   {
+    "Nm  ": "Infinite Light 2\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 0.0,
+    "FlOf": 0.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 2.03125,
+    "Type": 3,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": false,
+    "afpw": 1.0,
+    "key3DMatrix": {
+     "key3DMatrixData": "`\u001a4?QÍÍ=`\u001a4?\u0000\u0000\u0000\u0000F\u0012¿j*+?X§ó>\u0000\u0000\u0000\u0000ÞZØ¾\u000f<¿p\u001e\u0007?\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+    },
+    "X   ": 0.0,
+    "Y   ": 0.0,
+    "Z   ": 0.0,
+    "tarx": 0.42256826162338257,
+    "tary": 0.7367867827415466,
+    "tarz": -0.5278081893920898,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -42.038673400878906,
+     "key3DYAngle": -44.71070098876953,
+     "key3DZAngle": -8.12893295288086
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": 0,
+  "Mtrl": 75,
+  "Exps": -30,
+  "AmbB": 15,
+  "AmbC": {
+   "Rd  ": 0.0,
+   "Grn ": 0.0,
+   "Bl  ": 0.0
+  },
+  "BmpA": 10,
+  "BmpC": [
+   "None\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328574927.520516
+ },
+ "RGB Lights": {
+  "k3DLights": [
+   {
+    "Nm  ": "Spot Light 1\u0000",
+    "Rd  ": 0.9921568632125854,
+    "Grn ": 0.003921568859368563,
+    "Bl  ": 0.003921568859368563,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 2.4312500953674316,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 14.414514541625977,
+    "key3DMatrix": {
+     "key3DMatrixData": "Z\u0005#?Z\u0005#?÷Þ¾\u0000\u0000\u0000\u0000[E¿\u0013K\u0004?÷¾¾\u0000\u0000\u0000\u0000µéK¼á|\u0012?üëQ?\u0000\u0000\u0000\u0000£\u0012CÍb×CÇ\n]B"
+    },
+    "X   ": 270.1455993652344,
+    "Y   ": 430.7718811035156,
+    "Z   ": 55.26052474975586,
+    "tarx": 270.2700500488281,
+    "tary": 425.0497131347656,
+    "tarz": 47.060455322265625,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 24.419841766357422,
+     "key3DYAngle": 25.766674041748047,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 2\u0000",
+    "Rd  ": 0.027450980618596077,
+    "Grn ": 0.6352941393852234,
+    "Bl  ": 0.125490203499794,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 2.4312500953674316,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 14.414514541625977,
+    "key3DMatrix": {
+     "key3DMatrixData": "õÈ4?õÈ4?XZP½\u0000\u0000\u0000\u0000çÖ\u000b¿«Ñ\u0016?Êm\u0018?\u0000\u0000\u0000\u0000¥¡æ>´\u000fÉ¾°BM?\u0000\u0000\u0000\u0000¯,âCôpÉBãýMB"
+    },
+    "X   ": 452.3490905761719,
+    "Y   ": 100.72061157226562,
+    "Z   ": 51.4979362487793,
+    "tarx": 447.8445739746094,
+    "tary": 104.64759063720703,
+    "tarz": 43.479949951171875,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -36.5980110168457,
+     "key3DYAngle": 2.915745973587036,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 3\u0000",
+    "Rd  ": 0.007843137718737125,
+    "Grn ": 0.11372549086809158,
+    "Bl  ": 0.9137254953384399,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 2.4312500953674316,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 14.414514541625977,
+    "key3DMatrix": {
+     "key3DMatrixData": "iú\u0010?iú\u0010?ñJ\u0019?\u0000\u0000\u0000\u0000ed/¿T2:?~#½\u0000\u0000\u0000\u0000\u000fê¾ÌyÆ¾zÆL?\u0000\u0000\u0000\u0000°y¼B:½ÈB\u0002\u0013GB"
+    },
+    "X   ": 94.2376708984375,
+    "Y   ": 100.36958312988281,
+    "Z   ": 49.76856231689453,
+    "tarx": 98.81897735595703,
+    "tary": 104.24606323242188,
+    "tarz": 41.769527435302734,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 2.8567206859588623,
+     "key3DYAngle": -36.78398132324219,
+     "key3DZAngle": -44.999996185302734
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": 0,
+  "Mtrl": 0,
+  "Exps": 0,
+  "AmbB": 0,
+  "AmbC": {
+   "Rd  ": 0.0,
+   "Grn ": 0.0,
+   "Bl  ": 0.0
+  },
+  "BmpA": 10,
+  "BmpC": [
+   "\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328574958.00926
+ },
+ "Soft Direct Lights": {
+  "k3DLights": [
+   {
+    "Nm  ": "Infinite Light 1\u0000",
+    "Rd  ": 0.007843137718737125,
+    "Grn ": 0.125490203499794,
+    "Bl  ": 0.9843137264251709,
+    "hots": 0.0,
+    "FlOf": 0.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 2.711249828338623,
+    "Type": 3,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": false,
+    "afpw": 1.0,
+    "key3DMatrix": {
+     "key3DMatrixData": "s\u0010?s\u0010?¼H\u001a?\u0000\u0000\u0000\u0000L\u0013E¿\u001f?lo\f>\u0000\u0000\u0000\u00006¹¾\u001e\n¿Þ>I?\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+    },
+    "X   ": 0.0,
+    "Y   ": 0.0,
+    "Z   ": 0.0,
+    "tarx": 0.2982880473136902,
+    "tary": 0.5413378477096558,
+    "tarz": -0.7861155271530151,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -9.896085739135742,
+     "key3DYAngle": -37.06153106689453,
+     "key3DZAngle": -45.00003433227539
+    }
+   },
+   {
+    "Nm  ": "Infinite Light 2\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 0.0,
+    "FlOf": 0.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 0.8312501907348633,
+    "Type": 3,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": false,
+    "afpw": 1.0,
+    "key3DMatrix": {
+     "key3DMatrixData": "A\u0003\u0003?ñ§0¿A\u0003\u0003?\u0000\u0000\u0000\u00009)O?é?>J\u000e¿\u0000\u0000\u0000\u0000´º>âú2?Lx'?\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+    },
+    "X   ": 0.0,
+    "Y   ": 0.0,
+    "Z   ": 0.0,
+    "tarx": -0.2885338068008423,
+    "tary": -0.6991406679153442,
+    "tarz": -0.6541793346405029,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 40.40782928466797,
+     "key3DYAngle": -30.781694412231445,
+     "key3DZAngle": 53.43840026855469
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": -1,
+  "Mtrl": 0,
+  "Exps": 0,
+  "AmbB": 0,
+  "AmbC": {
+   "Rd  ": 255.0,
+   "Grn ": 255.0,
+   "Bl  ": 255.0
+  },
+  "BmpA": 0,
+  "BmpC": [
+   "\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328576538.511271
+ },
+ "Soft Omni": {
+  "k3DLights": [
+   {
+    "Nm  ": "Point Light 1\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 0.0,
+    "FlOf": 0.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 2.03125,
+    "Type": 2,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": false,
+    "afpw": 1.0,
+    "key3DMatrix": {
+     "key3DMatrixData": "\u0000\u0000?\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000?\u0000\u0000\u0000\u0000\\|C\u001aëÃC`ß C"
+    },
+    "X   ": 252.51702880859375,
+    "Y   ": 391.83673095703125,
+    "Z   ": 160.87255859375,
+    "tarx": 252.51702880859375,
+    "tary": 391.83673095703125,
+    "tarz": 159.87255859375,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -0.0,
+     "key3DYAngle": -0.0,
+     "key3DZAngle": -0.0
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": -41,
+  "Mtrl": -36,
+  "Exps": -8,
+  "AmbB": -44,
+  "AmbC": {
+   "Rd  ": 255.0,
+   "Grn ": 255.0,
+   "Bl  ": 255.0
+  },
+  "BmpA": 10,
+  "BmpC": [
+   "None\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328577826.455462
+ },
+ "Soft Spotlight": {
+  "k3DLights": [
+   {
+    "Nm  ": "Spot Light 1\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 0.9960784316062927,
+    "Bl  ": 0.9921568632125854,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 3.9512500762939453,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 16.4130859375,
+    "key3DMatrix": {
+     "key3DMatrixData": "/ê3?/ê3?Ùåá½\u0000\u0000\u0000\u0000\u0019wô¾à·\u0014?$Á(?\u0000\u0000\u0000\u0000Ð\u0000\u0007?Ò;Ò¾\u0012l>?\u0000\u0000\u0000\u0000;ÿCb¥¼B\u0003vB"
+    },
+    "X   ": 511.1424255371094,
+    "Y   ": 94.32301330566406,
+    "Z   ": 61.6347770690918,
+    "tarx": 505.8688659667969,
+    "tary": 98.42913818359375,
+    "tarz": 54.1964111328125,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": -41.54775619506836,
+     "key3DYAngle": 6.332705974578857,
+     "key3DZAngle": -44.999996185302734
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": 0,
+  "Mtrl": 75,
+  "Exps": -30,
+  "AmbB": 15,
+  "AmbC": {
+   "Rd  ": 255.0,
+   "Grn ": 255.0,
+   "Bl  ": 255.0
+  },
+  "BmpA": 10,
+  "BmpC": [
+   "None\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328576247.735153
+ },
+ "Three Down": {
+  "k3DLights": [
+   {
+    "Nm  ": "Spot Light 1\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 1.4312500953674316,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 14.414514541625977,
+    "key3DMatrix": {
+     "key3DMatrixData": "Öy\u0013?Öy\u0013?ws\u0014¿\u0000\u0000\u0000\u0000S¶O¿¼Wú>Rÿ£¾\u0000\u0000\u0000\u0000çÇÊ=ë¯'?NÄ??\u0000\u0000\u0000\u0000ÃE\u0002CR\nD*\u0014B"
+    },
+    "X   ": 130.2725067138672,
+    "Y   ": 553.2898559570312,
+    "Z   ": 37.041568756103516,
+    "tarx": 129.28236389160156,
+    "tary": 546.7395629882812,
+    "tarz": 29.550678253173828,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 23.151344299316406,
+     "key3DYAngle": 35.44258499145508,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 2\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 1.4312500953674316,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 14.414514541625977,
+    "key3DMatrix": {
+     "key3DMatrixData": "Éy\u0013?Éy\u0013?s\u0014¿\u0000\u0000\u0000\u0000V¶O¿äWú>\u0005ÿ£¾\u0000\u0000\u0000\u0000{ÉÊ=ç¯'?JÄ??\u0000\u0000\u0000\u0000F\u0005CR\nD*\u0014B"
+    },
+    "X   ": 280.04119873046875,
+    "Y   ": 553.2898559570312,
+    "Z   ": 37.041568756103516,
+    "tarx": 279.051025390625,
+    "tary": 546.7395629882812,
+    "tarz": 29.55068016052246,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 23.151203155517578,
+     "key3DYAngle": 35.44268798828125,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 3\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 1.0,
+    "Bl  ": 1.0,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 1.4312500953674316,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 14.414514541625977,
+    "key3DMatrix": {
+     "key3DMatrixData": "Éy\u0013?Éy\u0013?s\u0014¿\u0000\u0000\u0000\u0000V¶O¿äWú>\u0005ÿ£¾\u0000\u0000\u0000\u0000{ÉÊ=ç¯'?JÄ??\u0000\u0000\u0000\u0000BÖäCR\nD*\u0014B"
+    },
+    "X   ": 457.67388916015625,
+    "Y   ": 553.2898559570312,
+    "Z   ": 37.041568756103516,
+    "tarx": 456.6837158203125,
+    "tary": 546.7395629882812,
+    "tarz": 29.55068016052246,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 23.151203155517578,
+     "key3DYAngle": 35.44268798828125,
+     "key3DZAngle": -44.999996185302734
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": 0,
+  "Mtrl": -100,
+  "Exps": 0,
+  "AmbB": 6,
+  "AmbC": {
+   "Rd  ": 255.0,
+   "Grn ": 255.0,
+   "Bl  ": 255.0
+  },
+  "BmpA": 10,
+  "BmpC": [
+   "None\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328577739.200637
+ },
+ "Triple Spotlight": {
+  "k3DLights": [
+   {
+    "Nm  ": "Spot Light 1\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 0.9764705896377563,
+    "Bl  ": 0.8549019694328308,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 1.4312500953674316,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 16.4130859375,
+    "key3DMatrix": {
+     "key3DMatrixData": "CÃ2?CÃ2?\u0012/!¾\u0000\u0000\u0000\u0000\u001eÕ\u0017¿ñá>Le,¿\u0000\u0000\u0000\u0000>3Í¾*H\u0010?\"é8?\u0000\u0000\u0000\u0000I¸fB>ù\u0002Du¹A"
+    },
+    "X   ": 57.67996597290039,
+    "Y   ": 523.8944091796875,
+    "Z   ": 16.71555519104004,
+    "tarx": 61.687782287597656,
+    "tary": 518.2584228515625,
+    "tarz": 9.49248218536377,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 42.993980407714844,
+     "key3DYAngle": 9.056368827819824,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 2\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 0.9764705896377563,
+    "Bl  ": 0.8549019694328308,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 1.4312500953674316,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 16.4130859375,
+    "key3DMatrix": {
+     "key3DMatrixData": "dç\u0003?dç\u0003?\u001dS/¿\u0000\u0000\u0000\u0000\u0000\\@¿lê'? \u001e½\u0000\u0000\u0000\u0000\u001f\fÓ>\f7\r?®¡9?\u0000\u0000\u0000\u0000YÙäC\u0012Ð\u0003Dt[£A"
+    },
+    "X   ": 457.6980285644531,
+    "Y   ": 527.2510986328125,
+    "Z   ": 20.419654846191406,
+    "tarx": 453.5760192871094,
+    "tary": 521.73486328125,
+    "tarz": 13.168421745300293,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 5.657657623291016,
+     "key3DYAngle": 43.22475051879883,
+     "key3DZAngle": -44.999996185302734
+    }
+   },
+   {
+    "Nm  ": "Spot Light 3\u0000",
+    "Rd  ": 1.0,
+    "Grn ": 0.9764705896377563,
+    "Bl  ": 0.8549019694328308,
+    "hots": 2.0,
+    "FlOf": 90.0,
+    "shdw": 0,
+    "attn": false,
+    "attt": 0,
+    "atta": 0.0,
+    "attb": 0.0,
+    "attc": 0.0,
+    "orad": 0.0,
+    "irad": 0.0,
+    "mult": 1.4312500953674316,
+    "Type": 1,
+    "ison": true,
+    "ssml": 0.0,
+    "afon": true,
+    "afpw": 16.4130859375,
+    "key3DMatrix": {
+     "key3DMatrixData": "Tj\u0015?Tj\u0015?1\u0010¿\u0000\u0000\u0000\u0000Å×O¿ÜËÜ>}É¾\u0000\u0000\u0000\u0000½xa<d\"0?\u0017¾9?\u0000\u0000\u0000\u0000¼CÔª\u0004Dâ^A"
+    },
+    "X   ": 259.4732666015625,
+    "Y   ": 530.669189453125,
+    "Z   ": 18.421329498291016,
+    "tarx": 259.3356628417969,
+    "tary": 523.7889404296875,
+    "tarz": 11.165761947631836,
+    "key3DPosition": {
+     "key3DXPos": 0.0,
+     "key3DYPos": 0.0,
+     "key3DZPos": 0.0,
+     "key3DXAngle": 28.47504234313965,
+     "key3DYAngle": 34.36981964111328,
+     "key3DZAngle": -44.999996185302734
+    }
+   }
+  ],
+  "key3DCurrentCameraPosition": {
+   "key3DXPos": 256.0,
+   "key3DYPos": 256.0,
+   "key3DZPos": 955.4049682617188,
+   "key3DXAngle": -179.99998474121094,
+   "key3DYAngle": -0.0,
+   "key3DZAngle": -179.99998474121094
+  },
+  "Glos": 0,
+  "Mtrl": 69,
+  "Exps": 65,
+  "AmbB": 13,
+  "AmbC": {
+   "Rd  ": 255.0,
+   "Grn ": 255.0,
+   "Bl  ": 255.0
+  },
+  "BmpA": 10,
+  "BmpC": [
+   "None\u0000"
+  ],
+  "Wdth": 512.0,
+  "Hght": 512.0,
+  "layerTime": 1328576200.668789
+ }
+}
