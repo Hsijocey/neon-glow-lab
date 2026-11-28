@@ -13,3 +13,11 @@
 cd C:\Users\Lyu\ClaudeAgent\neon-glow-lab
 C:\Users\Lyu\ClaudeAgent\tools\mingit\cmd\git.exe commit -am "..." ; C:\Users\Lyu\ClaudeAgent\tools\mingit\cmd\git.exe push
 ```
+
+## 艺术字栏（2026-11-28，页面下半「艺术字」）
+- 来源：用户的 `Downloads\2023-02-03_economic_boom.psd`（64×64，只复原其中 Group 3 的 ℛℳ 金属花体字，火箭/火焰不管）。拆解与拟合脚本在 `psd-look/boom/`（`rm_render.py` 是 numpy 版，网页 `artRender` 与它逐像素一致，均差 <1 级）。
+- 字形：PSD 里的字是栅格化的智能对象（122×63，`art/rm_glyph.png`），没有字体信息。R 与 Cambria Math 的 ℛ 重合 0.88，M 不是同一字体 → 默认直接用原字形；「自己输入」用 Cambria Math 花体（A–Z/a–z 自动转数学花体码位），没装 Cambria 的设备退到 STIX Two Math / serif。
+- 质感 = 图案叠加（PSD 自带 Pattern 2，`art/metal_pattern.png`）→ 黑色渐变叠加 → 细斜面浮雕 → 字下黑色外发光 + 投影。PS 里斜面「大小 0」实际仍有约 0.8px 的边缘高光（不加误差 34 级，加了 13 级）。图案缩放/偏移、渐变强度、斜面深度是对原图搜出来的（`fit2.py`），亮度相关 0.94。
+- 打光 = 两团「叠加」暖光（黄 #F7DA5A 60%、橙 #DE8F21 30%，在 M 上，径向剖面按 PSD 量的）；不打光 = 去掉这两团。
+- 导出尺寸 `ART_SIZES = [30,40,50,60,70,80]`（用户要求 30–80 每个都要），打光/不打光各一套，透明 / 纯黑 / 原底色 #000A0D，可选是否把黑色暗边算进裁切。内部按 k=4（256 画布）渲染再缩。
+- 这一栏「不算荧光」，和上面的霓虹预设/导出完全独立（自己的控件 art*、自己的导出）。
