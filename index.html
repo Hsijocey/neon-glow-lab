@@ -67,7 +67,7 @@
 </div>
 <div style="margin-top:6px">
   <label>点图设置 <select id="tlClick"><option value="light">光源（替换）</option><option value="add">再加一个光源</option><option value="face">脸部保护区</option></select></label>
-  <label>光源半径 <input id="tlR" type="range" min="0.05" max="0.6" step="0.01" value="0.3"> <span id="tlRV"></span></label>
+  <label title="青：发光体的大小，光源副本跟着它放大（越大，青色铺得越开）；红 / 铜 / 金：红色映射加强、加深减淡白斑的范围。「成品灰图」模式下明暗锁定，只改颜色。">光源半径 <input id="tlR" type="range" min="0.05" max="0.6" step="0.01" value="0.3"> <span id="tlRV"></span></label>
   <label>光源颜色 <input id="tlCol" type="color" value="#9df4f9"></label>
   <button id="tlAuto">自动找光源</button>
   <button id="tlClr">清除脸部保护</button>
@@ -91,8 +91,8 @@ W.Burns 那两层带蒙版的光源副本，蒙版是把强光挡在脸上，对
 红 / 铜两张是 渐变填充（深紫→透明，柔光或叠加 30%）→ 渐变映射 15% → 渐变填充 → TealOrangePlusContrast LUT 40% → 红→橙渐变映射（叠加 100%，带手绘蒙版）→ 自然饱和度 → 加深减淡柔光层 33% → ETERNA LUT 40%。
 手绘的蒙版和加深减淡层按光源位置生成（光源附近强、底部压暗），强度可调。<br>
 核对结果：用 PSD 里真实的光源副本，W.Burns 人像 / 徽章 / 文字的颜色误差 1.1 / 3.1 / 5.2 色阶，pc09 人像 / 坦克 1.7；红色整体调色栈 1.4–1.5。
-网页版只有一张拍平的图、光源是自动或手点的，整图误差：W.Burns 6.7、Trump 12.6、p399 19.9（主要差在作者手绘的蒙版）。
-「成品灰图」模式：逐像素反推「打光前的灰度」，使上色后的亮度正好等于你的灰图，所以只加颜色不改明暗。手机：长按下面的图保存。</p>
+网页版只有一张拍平的图、光源是自动或手点的：在你给的 W.Burns 黑白 / 彩色同图上，暗部差 1–3 色阶、脸部中间调差 5 左右，国徽外圈亮部还偏青一些；红 / 铜的手绘蒙版只能按光源位置和半径估。
+「成品灰图」模式：逐像素反推「打光前的灰度」，使上色后的亮度正好等于你的灰图，所以只加颜色不改明暗（反推不到的极暗处——多半是背景——按比例压回原亮度，不会被光源抬成一层青雾）。手机：长按下面的图保存。</p>
 
 <h1 style="font-size:18px;margin-top:34px;border-top:1px solid #333;padding-top:18px">艺术字（金属花体字，仿 economic_boom.psd 的 ℛℳ）</h1>
 <div>

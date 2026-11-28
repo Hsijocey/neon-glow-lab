@@ -67,9 +67,9 @@
   const STYLES = {
     teal_wburns: { rig: 'wburns', col: '#9df4f9', stack: 'teal' },
     teal_pc09: { rig: 'pc09', col: '#76ecf5', stack: 'teal' },
-    red_p399: { ...RED_BASE, rig: 'fire', fill: 'SOFT_LIGHT', angle: 68.91, gm2: 'SOFT_LIGHT', vib: [-8, -5], gmBase: 0.5, gmGain: 0.2, sig: 0.4 },
-    copper_trump: { ...RED_BASE, rig: 'none', fill: 'OVERLAY', angle: 70.77, gm2: 'OVERLAY', vib: null, gmBase: 0.35, gmGain: 0.2, sig: 0.3 },
-    gold: { ...RED_BASE, rig: 'fire', col: '#ffb040', fill: 'SOFT_LIGHT', angle: 68.91, gm2: 'SOFT_LIGHT', vib: [-8, -5], gmBase: 0.5, gmGain: 0.2, sig: 0.4,
+    red_p399: { ...RED_BASE, rig: 'fire', fill: 'SOFT_LIGHT', angle: 68.91, gm2: 'SOFT_LIGHT', vib: [-8, -5], gmBase: 0.4, gmGain: 0.4, sigK: 1.7 },
+    copper_trump: { ...RED_BASE, rig: 'none', fill: 'OVERLAY', angle: 70.77, gm2: 'OVERLAY', vib: null, gmBase: 0.3, gmGain: 0.4, sigK: 1.7 },
+    gold: { ...RED_BASE, rig: 'fire', col: '#ffb040', fill: 'SOFT_LIGHT', angle: 68.91, gm2: 'SOFT_LIGHT', vib: [-8, -5], gmBase: 0.4, gmGain: 0.4, sigK: 1.7,
             gm1: [[255, 140, 0], [255, 214, 80]] },
   };
   const MODE_ZH = { OVERLAY: '叠加', COLOR: '颜色', LINEAR_DODGE: '线性减淡', SOFT_LIGHT: '柔光', NORMAL: '正常' };
@@ -101,7 +101,7 @@
       `<div><label style="margin:0"><input type="checkbox" data-k="${k}" class="tlOn" ${l.on ? 'checked' : ''}> ${l.name}</label>
        <span style="color:#888">· ${MODE_ZH[l.mode] || l.mode}</span>
        <input type="number" class="tlOp" data-k="${k}" value="${l.op}" min="0" max="255" style="width:52px">
-       ${l.t === 'gm1' ? `<label style="margin-left:6px" title="作者手绘蒙版的平均强度；p399 ≈ 0.5、Trump ≈ 0.35">蒙版强度 <input type="number" class="tlBase" data-k="${k}" value="${l.base}" min="0" max="1" step="0.05" style="width:56px"></label>` : ''}</div>`).join('');
+       ${l.t === 'gm1' ? `<label style="margin-left:6px" title="离光源远处的强度（光源处再 +0.4，范围随光源半径）；p399 ≈ 0.4、Trump ≈ 0.3">蒙版强度 <input type="number" class="tlBase" data-k="${k}" value="${l.base}" min="0" max="1" step="0.05" style="width:56px"></label>` : ''}</div>`).join('');
     box.querySelectorAll('.tlOn').forEach(e => e.onchange = () => { layers[+e.dataset.k].on = e.checked; schedule(); });
     box.querySelectorAll('.tlOp').forEach(e => e.onchange = () => { layers[+e.dataset.k].op = Math.max(0, Math.min(255, +e.value)); schedule(); });
     box.querySelectorAll('.tlBase').forEach(e => e.onchange = () => { layers[+e.dataset.k].base = clamp01(+e.value); fieldsKey = ''; schedule(); });
@@ -134,10 +134,12 @@
     const g = c.getContext('2d'); g.drawImage(im, 0, 0); srcData = g.getImageData(0, 0, W, H);
     const p = srcData.data, n = W * H; gray = new Float32Array(n); alphaA = new Float32Array(n);
     for (let i = 0; i < n; i++) { gray[i] = bw(p[i * 4] / 255, p[i * 4 + 1] / 255, p[i * 4 + 2] / 255); alphaA[i] = p[i * 4 + 3] / 255; }
-    // 素材里已经画着的发光体（亮且平滑的部分）：模糊 ~1px@170 后 0.62–0.9 线性
-    const s = Math.max(W, H) / 170, gb = boxBlurFull(gray, W, H, Math.max(1, Math.round(s)));
+    // 素材里已经画着的发光体（荧光国徽 / 光晕）：只认「大片」的亮区——先按 4px@170 的范围平均，平均亮度 0.55 以上才算，
+    // 再乘本像素亮度。脸上、头发上零星的高光平均下来不够亮，不会被当成发光体染成纯青。
+    const s = Math.max(W, H) / 170, gb = boxBlurFull(gray, W, H, Math.max(1, Math.round(4 * s)));
     selfglow = new Float32Array(n);
-    for (let i = 0; i < n; i++) selfglow[i] = clamp01((gb[i] - 0.62) / 0.28) * alphaA[i];
+    const SG = window.SGCFG || { t: 0.55, w: 0.2 };   // 在用户的 W.Burns 黑白/彩色同图上调的
+    for (let i = 0; i < n; i++) selfglow[i] = clamp01((gb[i] - SG.t) / SG.w) * clamp01((gray[i] - 0.35) / 0.35) * alphaA[i];
     // 纯色底：四角平均色，从边框泛洪（色差 < 7/255），再柔化 1px
     bgMask = null;
     let opaque = true; for (let i = 0; i < n; i++) if (alphaA[i] < 0.99) { opaque = false; break; }
@@ -250,18 +252,28 @@
     if (S.stack === 'red') {
       const gl = layers.find(l => l.t === 'gm1'), base = gl ? gl.base : S.gmBase, M = Math.max(gw, gh);
       gm = new Float32Array(n); const dg = new Float32Array(n);
+      // 蒙版范围跟着光源大小走：校准时 p399 光源半径 0.235（长边）配 sig 0.4、Trump 0.147 配 0.3 -> sig ≈ 1.8 × 半径；加深减淡的白斑 ≈ 1.3 × 半径
+      const LL = lightImg ? [{ x: (cx - P) / f, y: (cy - P) / f, r: Math.max(W, H) * 0.25 }] : lights;
       for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
-        const d = Math.hypot(x - cx, y - cy) / M, near = Math.exp(-((d / S.sig) ** 2));
+        let near = 0, hot = 0;
+        for (const l of LL) {
+          const rf = l.r / Math.max(W, H), d = Math.hypot(x - P - l.x * f, y - P - l.y * f) / M;
+          near = Math.max(near, Math.exp(-((d / (S.sigK * rf)) ** 2))); hot = Math.max(hot, Math.exp(-((d / (1.3 * rf)) ** 2)));
+        }
         const bottom = clamp01(((y - P) / gh - 0.65) / 0.35), o = y * pw + x;
         gm[o] = clamp01(base + S.gmGain * near) * (1 - 0.8 * bottom);
-        dg[o] = clamp01(0.5 + 0.55 * Math.exp(-((d / 0.3) ** 2)) - 0.5 * bottom - 0.25 * (1 - near));
+        dg[o] = clamp01(0.5 + 0.55 * hot - 0.5 * bottom - 0.25 * (1 - near));
       }
       const s10 = 10 * s; dodge = blur3(dg, pw, ph, Math.max(1, Math.round((Math.sqrt(4 * s10 * s10 + 1) - 1) / 2)));
       // blur3 边外按 0 算会把边缘压黑；这里用边缘值补：重新按「1 的模糊」归一
       const one = new Float32Array(n).fill(1), nb = blur3(one, pw, ph, Math.max(1, Math.round((Math.sqrt(4 * s10 * s10 + 1) - 1) / 2)));
       for (let i = 0; i < n; i++) dodge[i] /= Math.max(nb[i], 1e-4);
     }
-    F = { f, gw, gh, P, pw, ph, copies, gm, dodge, LA, cx: (cx - P) / f, cy: (cy - P) / f };
+    // 发光体本体的范围：光源圈的内核（半径 × coreK，软边）。光源圈本身故意画大（模拟光晕），国徽本体只占内圈
+    const CORE = new Float32Array(n), ck = (window.SGCFG || {}).core || 0.4;
+    if (lightImg) { for (let i = 0; i < n; i++) CORE[i] = clamp01(LA[i] * 1.5); }
+    else for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) { let a = 0; for (const l of lights) { const d = Math.hypot(x - P - l.x * f, y - P - l.y * f) / (l.r * f * ck); a = Math.max(a, clamp01((1.15 - d) / 0.3)); } CORE[y * pw + x] = a; }
+    F = { f, gw, gh, P, pw, ph, copies, gm, dodge, CORE, cx: (cx - P) / f, cy: (cy - P) / f };
   }
 
   // ---------- 逐像素 ----------
@@ -272,7 +284,7 @@
     if (key !== fieldsKey) { buildFields(styleKey); fieldsKey = key; }
     const W = src.width, H = src.height, n = W * H, out = new ImageData(W, H), o = out.data, p = srcData.data;
     const bgMode = $('tlBgMode').value, match = $('tlKind').value === 'match', on = layers.filter(l => l.on && l.op > 0);
-    const { f, P, pw, copies, gm, dodge, LA } = F;
+    const { f, P, pw, copies, gm, dodge, CORE } = F;
     const sw = new Float32Array(copies.length);      // 每个副本的当前 alpha（含不透明度）
     // 渐变填充（深紫 43,28,49 → 白，不透明度 100% → 0%，线性，角度 / 缩放 155%）
     let fdx = 0, fdy = 0, fL = 1;
@@ -314,7 +326,7 @@
         const gx = x * f + P - 0.5 + 0.5 * f, x0 = Math.floor(gx), fx = gx - x0, q = y0 * pw + x0;
         const w00 = (1 - fx) * (1 - fy), w01 = fx * (1 - fy), w10 = (1 - fx) * fy, w11 = fx * fy;
         const smp = a => a[q] * w00 + a[q + 1] * w01 + a[q + pw] * w10 + a[q + pw + 1] * w11;
-        sg = selfglow[i] * Math.min(1, smp(LA) * 1.5);  // 只有光源范围里的亮部才算发光体本身（别把亮皮肤当光）
+        sg = selfglow[i] * smp(CORE);                   // 只有光源核心范围里的大片亮区才算发光体本身（别把亮皮肤当光）
         const clip = 1 - sg;                           // 光源副本只打在素材上，不打在发光体本身
         for (let k = 0; k < copies.length; k++) { const cp = copies[k]; sw[k] = smp(cp.A) * clip; cp.r = smp(cp.R); cp.g = smp(cp.G); cp.b = smp(cp.B); }
         if (S.stack === 'red') {
@@ -326,7 +338,9 @@
           let lo = 0, hi = 1;
           apply(0); const l0 = lum(C[0], C[1], C[2]);
           apply(1); const l1 = lum(C[0], C[1], C[2]);
-          if (target <= l0) apply(0); else if (target >= l1) apply(1);
+          // 比「打光前全黑」还暗的像素（多半是背景）：线性减淡会把黑也抬亮，PSD 里它们根本没被剪贴到 -> 按比例压回原亮度，保住「明暗不变」
+          if (target <= l0) { apply(0); const k = l0 > 1e-4 ? target / l0 : 0; C[0] *= k; C[1] *= k; C[2] *= k; }
+          else if (target >= l1) { apply(1); const k = l1 < 1 - 1e-4 ? (1 - target) / (1 - l1) : 0; for (let c = 0; c < 3; c++) C[c] = 1 - (1 - C[c]) * k; }
           else {
             for (let it = 0; it < 11; it++) { const m = (lo + hi) / 2; apply(m); if (lum(C[0], C[1], C[2]) < target) lo = m; else hi = m; }
             apply((lo + hi) / 2);
@@ -411,5 +425,5 @@
   $('tlStyle').onchange = () => setStyle(true);
   ['tlKind', 'tlBg', 'tlW', 'tlCol', 'tlBgMode'].forEach(id => $(id).oninput = schedule);
   setStyle(true);
-  window.psdGrade = { get lights() { return lights; }, set lights(v) { lights = v; }, get face() { return face; }, set face(v) { face = v; }, run, render: () => render() };
+  window.psdGrade = { get lights() { return lights; }, set lights(v) { lights = v; }, get face() { return face; }, set face(v) { face = v; }, run, render: () => render(), reprep: () => { prepSource(src); fieldsKey = ''; } };
 })();
