@@ -51,6 +51,32 @@
 <div class="row" id="exOut" style="margin-top:10px;gap:22px;align-items:flex-end"></div>
 <p class="note" id="exNote"></p>
 
+<h1 style="font-size:18px;margin-top:34px;border-top:1px solid #333;padding-top:18px">艺术字（金属花体字，仿 economic_boom.psd 的 ℛℳ）</h1>
+<div>
+  <label>字 <select id="artSrc"><option value="orig">原版 ℛℳ（PSD 里的字形）</option><option value="custom">自己输入 →</option></select></label>
+  <label><input id="artText" value="RM" size="6"> （Cambria Math 花体，字母自动转成花体）</label>
+</div>
+<h2>预览（左：打光　右：不打光；上面 1:1，下面放大）</h2>
+<div class="row" style="align-items:flex-end">
+  <canvas id="artRef" width="64" height="64" title="PSD 原图"></canvas>
+  <canvas id="artLit1" width="64" height="64"></canvas><canvas id="artDark1" width="64" height="64"></canvas>
+  <span class="note">← 第一个是 PSD 原图（带火箭），后两个是本工具 1:1</span>
+</div>
+<div class="row" style="margin-top:8px"><canvas id="artLitZ" width="512" height="256"></canvas><canvas id="artDarkZ" width="512" height="256"></canvas></div>
+<h2>按像素导出（两种模式各一套，手机长按图片保存）</h2>
+<div>
+  <label>背景 <select id="artBg"><option value="trans">透明</option><option value="black">纯黑</option><option value="psd">原底色 #000A0D</option></select></label>
+  <label>留边 <input id="artPad" type="number" value="1" min="0" max="10" style="width:40px"> px</label>
+  <label>自定义尺寸 <input id="artCustom" type="number" placeholder="如 64" min="8" max="2048" style="width:70px"></label>
+  <label><input id="artGlow" type="checkbox" checked> 含黑色暗边（取消 = 只按字身裁切）</label>
+</div>
+<div style="margin-top:8px;color:#ccc">打光</div>
+<div class="row" id="artOutLit" style="margin-top:6px;gap:22px;align-items:flex-end"></div>
+<div style="margin-top:14px;color:#ccc">不打光</div>
+<div class="row" id="artOutDark" style="margin-top:6px;gap:22px;align-items:flex-end"></div>
+<p class="note">做法（从 PSD 图层样式里读出来的，再和原图逐像素对过，亮度相关 0.94）：字身 = 金属划痕图案（PSD 自带 Pattern 2，缩放约 70%）→ 黑色渐变叠加（正片叠底约 75%，角度 101°，下暗上亮）→ 细斜面浮雕（角度 120° 高度 30°，高光 线性光 白、阴影 正片叠底 黑）→ 字下面黑色外发光（大小 4）+ 投影（大小 3 扩展 35%）。
+打光 = 再叠两团暖光（「叠加」模式）：黄 #F7DA5A 60% 在 M 中部、橙 #DE8F21 30% 在 M 上方。不打光 = 去掉这两团，就是冷银色金属字。</p>
+
 <h2>参考（用户截图）</h2>
 <div class="row ref" id="refs"></div>
 <p class="note">配方（来自 work/glow_profile.py 的量测）：①字面竖向渐变——红：顶 #FADCE2 → 底 #FF6A82；金：顶 #F5E9C2 → 底 #EEE05E（越往下越饱和）。
@@ -325,4 +351,199 @@ render = function () { render0(); renderStack(); if (window.runExport) runExport
 ['preset','amt','bg'].forEach(id => document.getElementById(id).oninput = render);
 document.getElementById('up').onchange = e => { const im = new Image(); im.onload = () => { upload = im; render(); }; im.src = URL.createObjectURL(e.target.files[0]); };
 document.fonts.ready.then(render); render();
+
+/* ===================== 艺术字：金属花体字（economic_boom.psd 的 Group 3 图层样式复原） =====================
+   在 64k×64k 的浮点画布上按 PS 顺序算：图案叠加 → 渐变叠加 → 斜面浮雕 → 外发光 + 投影（字下）→ 打光（两团叠加光）。
+   参数来自 psd-look/boom/rm_render.py（与 PSD 成品逐像素拟合）。 */
+const ART = {
+  box: [-1.911, 31.0, 62.089, 64.0],            // 智能对象在 64 画布上的位置（图案原点 = 左上角）
+  patScale: 0.7045, patDx: 4.027, patDy: -16.444,
+  gradOp: 0.748, gradAngle: 101, gradScale: 0.93, gradOfs: [0.1222, -0.0766],
+  bevel: 0.787, bevelDepth: 0.905, hlK: 1.195,
+  glowOp: 0.92, glowSize: 4, shOp: 0.75, shSize: 3, shSpread: 0.35,
+  bg: [0, 10, 13],
+  lights: [{ c: [247, 218, 90], x: 40.3, y: 40.5, sx: 10.8, sy: 9.7, op: 0.60 },
+           { c: [222, 143, 33], x: 40.9, y: 31.0, sx: 12.6, sy: 10.4, op: 0.30 }],
+};
+const artImgs = {}; let artPat = null, artReady = 0;
+['rm_glyph', 'metal_pattern', 'ref_boom'].forEach(n => { const im = new Image(); im.onload = () => { artImgs[n] = im; if (++artReady === 3) artInit(); }; im.src = `art/${n}.png`; });
+function artInit() {
+  const p = artImgs.metal_pattern, c = document.createElement('canvas'); c.width = p.width; c.height = p.height;
+  const g = c.getContext('2d'); g.drawImage(p, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data;
+  artPat = { w: c.width, h: c.height, v: new Float32Array(c.width * c.height) };
+  for (let i = 0; i < artPat.v.length; i++) artPat.v[i] = d[i * 4] / 255;
+  const r = document.getElementById('artRef').getContext('2d'); r.drawImage(artImgs.ref_boom, 0, 0);
+  artRun();
+}
+function gblur(a, W, H, s) {                    // 高斯模糊（可分离）
+  if (s < 0.05) return a.slice();
+  const R = Math.ceil(s * 3), k = []; let sum = 0;
+  for (let i = -R; i <= R; i++) { const v = Math.exp(-i * i / (2 * s * s)); k.push(v); sum += v; }
+  for (let i = 0; i < k.length; i++) k[i] /= sum;
+  const t = new Float32Array(W * H), o = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let v = 0; for (let i = -R; i <= R; i++) { const xx = Math.min(W - 1, Math.max(0, x + i)); v += a[y * W + xx] * k[i + R]; } t[y * W + x] = v; }
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let v = 0; for (let i = -R; i <= R; i++) { const yy = Math.min(H - 1, Math.max(0, y + i)); v += t[yy * W + x] * k[i + R]; } o[y * W + x] = v; }
+  return o;
+}
+function maxf(a, W, H, n) {                      // n×n 最大值（灰度膨胀）
+  if (n <= 1) return a.slice();
+  const r = n >> 1, t = new Float32Array(W * H), o = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let m = 0; for (let i = -r; i <= r; i++) { const xx = x + i; if (xx >= 0 && xx < W) m = Math.max(m, a[y * W + xx]); } t[y * W + x] = m; }
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let m = 0; for (let i = -r; i <= r; i++) { const yy = y + i; if (yy >= 0 && yy < H) m = Math.max(m, t[yy * W + x]); } o[y * W + x] = m; }
+  return o;
+}
+const SCRIPT_CAP = { B: 0x212C, E: 0x2130, F: 0x2131, H: 0x210B, I: 0x2110, L: 0x2112, M: 0x2133, R: 0x211B };
+const SCRIPT_LOW = { e: 0x212F, g: 0x210A, o: 0x2134 };
+function toScript(s) {
+  return [...s].map(ch => {
+    if (SCRIPT_CAP[ch]) return String.fromCodePoint(SCRIPT_CAP[ch]);
+    if (SCRIPT_LOW[ch]) return String.fromCodePoint(SCRIPT_LOW[ch]);
+    if (ch >= 'A' && ch <= 'Z') return String.fromCodePoint(0x1D49C + ch.charCodeAt(0) - 65);
+    if (ch >= 'a' && ch <= 'z') return String.fromCodePoint(0x1D4B6 + ch.charCodeAt(0) - 97);
+    return ch;
+  }).join('');
+}
+// 字形 alpha（W×W 浮点）：原版 = PSD 里那张 ℛℳ；自定义 = Cambria Math 花体，按原版墨迹外框等比放进去
+function artGlyph(k) {
+  const W = 64 * k, c = document.createElement('canvas'); c.width = c.height = W; const g = c.getContext('2d');
+  const [x0, y0, x1, y1] = ART.box.map(v => v * k);
+  g.imageSmoothingQuality = 'high';
+  if (document.getElementById('artSrc').value === 'orig') g.drawImage(artImgs.rm_glyph, x0, y0, x1 - x0, y1 - y0);
+  else {
+    const txt = toScript(document.getElementById('artText').value || 'RM');
+    const t = document.createElement('canvas'); t.width = 2400; t.height = 600; const tg = t.getContext('2d');
+    tg.font = '300px "Cambria Math", "STIX Two Math", "Latin Modern Math", serif'; tg.textBaseline = 'middle'; tg.fillText(txt, 100, 300);
+    const d = tg.getImageData(0, 0, t.width, t.height).data; let a = t.width, b = t.height, cc = -1, dd = -1;
+    for (let y = 0; y < t.height; y++) for (let x = 0; x < t.width; x++) if (d[(y * t.width + x) * 4 + 3] > 60) { if (x < a) a = x; if (x > cc) cc = x; if (y < b) b = y; if (y > dd) dd = y; }
+    if (cc >= 0) {
+      const iw = cc - a + 1, ih = dd - b + 1;
+      // 原版墨迹外框（64 画布）：x 5.9–58.3，y 37–59
+      const fx0 = 5.9 * k, fx1 = 58.3 * k, fy0 = 37 * k, fy1 = 59 * k;
+      const s = Math.min((fx1 - fx0) / iw, (fy1 - fy0) / ih), w = iw * s, h = ih * s;
+      g.drawImage(t, a, b, iw, ih, (fx0 + fx1 - w) / 2, (fy0 + fy1 - h) / 2, w, h);
+    }
+  }
+  const d = g.getImageData(0, 0, W, W).data, A = new Float32Array(W * W);
+  for (let i = 0; i < A.length; i++) A[i] = d[i * 4 + 3] / 255;
+  return A;
+}
+// 返回 canvas（64k 见方）。bg: 'psd' 原底色 / 'black' / 'trans'
+function artRender(k, lit, bg) {
+  const W = 64 * k, H = W, N = W * H, A = artGlyph(k), P = ART;
+  const [bx0, by0] = [P.box[0] * k, P.box[1] * k];
+  // 1 图案叠加
+  const ps = P.patScale * k, pw = artPat.w, ph = artPat.h, pv = artPat.v;
+  const col = new Float32Array(N);
+  let gx0 = W, gx1 = -1, gy0 = H, gy1 = -1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x;
+    if (A[i] > .05) { if (x < gx0) gx0 = x; if (x > gx1) gx1 = x; if (y < gy0) gy0 = y; if (y > gy1) gy1 = y; }
+    let u = ((x + .5 - bx0) / ps + P.patDx) - .5, v = ((y + .5 - by0) / ps + P.patDy) - .5;
+    u = ((u % pw) + pw) % pw; v = ((v % ph) + ph) % ph;
+    const u0 = Math.floor(u), v0 = Math.floor(v), fu = u - u0, fv = v - v0, u1 = (u0 + 1) % pw, v1 = (v0 + 1) % ph;
+    col[i] = (pv[v0 * pw + u0] * (1 - fu) + pv[v0 * pw + u1] * fu) * (1 - fv) + (pv[v1 * pw + u0] * (1 - fu) + pv[v1 * pw + u1] * fu) * fv;
+  }
+  if (gx1 < 0) { gx0 = gy0 = 0; gx1 = gy1 = 1; }
+  // 2 渐变叠加（黑→透明，正片叠底）
+  const bw = gx1 + 1 - gx0, bh = gy1 + 1 - gy0, th = P.gradAngle * Math.PI / 180, dx = Math.cos(th), dy = -Math.sin(th);
+  const L = (Math.abs(bw * dx) + Math.abs(bh * dy)) * P.gradScale, cx = (gx0 + gx1 + 1) / 2 + P.gradOfs[0] * bw, cy = (gy0 + gy1 + 1) / 2 + P.gradOfs[1] * bh;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const t = ((x + .5 - cx) * dx + (y + .5 - cy) * dy) / L + .5;
+    col[y * W + x] *= 1 - P.gradOp * (1 - Math.min(1, Math.max(0, t)));
+  }
+  // 3 斜面浮雕
+  const hm = gblur(A, W, H, P.bevel * k), dep = P.bevelDepth * P.bevel * k * 2;
+  const ang = 120 * Math.PI / 180, alt = 30 * Math.PI / 180;
+  const Lx = Math.cos(alt) * Math.cos(ang), Ly = -Math.cos(alt) * Math.sin(ang), Lz = Math.sin(alt);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x;
+    const gxv = x === 0 ? hm[i + 1] - hm[i] : x === W - 1 ? hm[i] - hm[i - 1] : (hm[i + 1] - hm[i - 1]) / 2;
+    const gyv = y === 0 ? hm[i + W] - hm[i] : y === H - 1 ? hm[i] - hm[i - W] : (hm[i + W] - hm[i - W]) / 2;
+    let nx = -gxv * dep, ny = -gyv * dep, nz = 1; const nl = Math.hypot(nx, ny, nz); nx /= nl; ny /= nl; nz /= nl;
+    const s = nx * Lx + ny * Ly + nz * Lz - Lz;
+    const hl = Math.min(1, Math.max(0, s / (1 - Lz))) * .78 * P.hlK, sd = Math.min(1, Math.max(0, -s / Lz)) * .73;
+    let c = col[i]; c = c + (Math.min(1, c + 1) - c) * hl; col[i] = c * (1 - sd);
+  }
+  // 4 外发光 + 投影（黑色，在字下面）
+  const glow = gblur(A, W, H, P.glowSize * k / 2), shSrc = maxf(A, W, H, Math.round(2 * P.shSize * P.shSpread * k) | 1);
+  const sh = gblur(shSrc, W, H, P.shSize * k * (1 - P.shSpread) / 2);
+  const out = document.createElement('canvas'); out.width = W; out.height = H;
+  const g = out.getContext('2d'), img = g.createImageData(W, H), o = img.data;
+  const lt = lit ? P.lights.map(l => ({ ...l, s: l.c.map(v => v / 255) })) : [];
+  const ov = (b, s) => b < .5 ? 2 * b * s : 1 - 2 * (1 - b) * (1 - s);
+  const prof = r => { const X = [0, 1, 1.5, 2, 2.5, 3], Y = [1, .99, .87, .49, .15, 0]; if (r >= 3) return 0; for (let j = 1; j < X.length; j++) if (r <= X[j]) return Y[j - 1] + (Y[j] - Y[j - 1]) * (r - X[j - 1]) / (X[j] - X[j - 1]); return 0; };
+  const BG = (bg === 'black' ? [0, 0, 0] : P.bg).map(v => v / 255);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, a = A[i];
+    const gl = Math.min(1, glow[i]) * P.glowOp, s2 = Math.min(1, sh[i]) * P.shOp, under = 1 - (1 - gl) * (1 - s2);
+    let r, gg, b, al;
+    if (bg !== 'trans') {
+      const base = BG.map(v => v * (1 - under));
+      r = base[0] * (1 - a) + col[i] * a; gg = base[1] * (1 - a) + col[i] * a; b = base[2] * (1 - a) + col[i] * a; al = 1;
+    } else {
+      al = a + under * (1 - a); const f = al > 1e-6 ? a / al : 0; r = gg = b = col[i] * f;
+    }
+    if (lit) {
+      const clip = bg !== 'trans' ? Math.max(a, under) : al;
+      for (const l of lt) {
+        const rr = Math.hypot(((x + .5) / k - l.x) / l.sx, ((y + .5) / k - l.y) / l.sy), m = prof(rr) * l.op * clip;
+        if (m > 0) { r = r * (1 - m) + ov(r, l.s[0]) * m; gg = gg * (1 - m) + ov(gg, l.s[1]) * m; b = b * (1 - m) + ov(b, l.s[2]) * m; }
+      }
+    }
+    o[i * 4] = Math.round(Math.min(1, Math.max(0, r)) * 255); o[i * 4 + 1] = Math.round(Math.min(1, Math.max(0, gg)) * 255);
+    o[i * 4 + 2] = Math.round(Math.min(1, Math.max(0, b)) * 255); o[i * 4 + 3] = Math.round(al * 255);
+  }
+  g.putImageData(img, 0, 0);
+  return out;
+}
+const ART_SIZES = [30, 40, 50, 60, 70, 80];   // 用户 2026-11-28：30×30 到 80×80 每个都要
+let artUrls = [];
+function artRun() {
+  if (!artPat) return;
+  const $ = id => document.getElementById(id);
+  // 预览：1:1（k=1，原底色）+ 放大（k=4 画好后 2 倍显示）
+  [[true, 'artLit1', 'artLitZ'], [false, 'artDark1', 'artDarkZ']].forEach(([lit, c1, cz]) => {
+    $(c1).getContext('2d').drawImage(artRender(1, lit, 'psd'), 0, 0);
+    const big = artRender(4, lit, 'psd'), z = $(cz).getContext('2d');
+    z.imageSmoothingEnabled = false; z.drawImage(big, 0, 128, 256, 128, 0, 0, 512, 256);   // 字在 64 画布的 y 31–64
+  });
+  artUrls.forEach(u => URL.revokeObjectURL(u)); artUrls = [];
+  const bg = $('artBg').value, padPx = Math.max(0, +$('artPad').value || 0);
+  const sizes = ART_SIZES.slice(); const cu = +$('artCustom').value; if (cu >= 8) sizes.push(cu);
+  const tag = $('artSrc').value === 'orig' ? 'RM' : ($('artText').value || 'RM').replace(/[^\w]/g, '') || 'text';
+  [[true, 'artOutLit', 'lit'], [false, 'artOutDark', 'flat']].forEach(([lit, boxId, mode]) => {
+    const box = $(boxId); box.innerHTML = '';
+    const src = artRender(4, lit, 'trans');                   // 先按透明底算裁切框（字 + 暗边）
+    let bb = trimBox(src, $('artGlow').checked);
+    if (!$('artGlow').checked) {                               // 只按字身：字身 alpha 高
+      const d = src.getContext('2d').getImageData(0, 0, src.width, src.height).data; let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+      for (let y = 0; y < src.height; y++) for (let x = 0; x < src.width; x++) { const i = (y * src.width + x) * 4; if (d[i + 3] > 200 && d[i] + d[i + 1] + d[i + 2] > 60) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+      if (x1 >= 0) bb = [x0, y0, x1 - x0 + 1, y1 - y0 + 1];
+    }
+    if (!bb) return;
+    const draw = bg === 'trans' ? src : artRender(4, lit, bg);
+    sizes.forEach(N => {
+      const c = fitSquare(draw, bb, N, padPx, false);
+      if (bg !== 'trans') {                                     // 实底：四周补满底色
+        const f = document.createElement('canvas'); f.width = f.height = N; const fg = f.getContext('2d');
+        fg.fillStyle = bg === 'black' ? '#000' : '#000a0d'; fg.fillRect(0, 0, N, N); fg.drawImage(c, 0, 0);
+        c.getContext('2d').drawImage(f, 0, 0);
+      }
+      const cell = document.createElement('div'); cell.style.textAlign = 'center';
+      cell.innerHTML = `<div style="font-size:12px;color:#aaa;margin-bottom:4px">${N}×${N}</div>`;
+      c.toBlob(b => {
+        const url = URL.createObjectURL(b); artUrls.push(url);
+        const im = new Image(); im.src = url; im.width = N; im.height = N; im.alt = `art_${tag}_${mode}_${N}.png`;
+        im.style.cssText = 'image-rendering:auto;background:repeating-conic-gradient(#444 0 25%,#2a2a2a 0 50%) 0 0/8px 8px;display:block;margin:0 auto';
+        const big = new Image(); big.src = url; big.width = big.height = 120; big.style.cssText = 'image-rendering:pixelated;display:block;margin:6px auto 0;background:repeating-conic-gradient(#444 0 25%,#2a2a2a 0 50%) 0 0/12px 12px';
+        const a = document.createElement('a'); a.href = url; a.download = `art_${tag}_${mode}_${N}x${N}.png`; a.textContent = '下载';
+        a.style.cssText = 'display:inline-block;margin-top:6px;font-size:12px;color:#9cf';
+        cell.append(im, big, a);
+      }, 'image/png');
+      box.appendChild(cell);
+    });
+  });
+}
+['artSrc', 'artBg', 'artPad', 'artCustom', 'artGlow'].forEach(id => document.getElementById(id).oninput = artRun);
+document.getElementById('artText').oninput = () => { document.getElementById('artSrc').value = 'custom'; artRun(); };
 </script>
