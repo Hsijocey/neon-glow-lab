@@ -187,6 +187,10 @@ W.Burns 那两层带蒙版的光源副本，蒙版是把强光挡在脸上，对
       <div><label>强度 <input id="leInt" type="range" min="-100" max="100" step="1"> <input id="leIntN" type="number" step="1" style="width:56px"></label></div>
       <div id="leHotRow"><label>聚光 <input id="leHot" type="range" min="0" max="100" step="1"> <input id="leHotN" type="number" step="1" style="width:56px"></label></div>
       <div id="leZRow"><label title="灯离画面的高度（像素）。点光也可以直接拖圆圈">灯的高度 <input id="leZ" type="number" step="1" style="width:70px"> px</label></div>
+      <div id="leDirRow">
+        <div><label title="光从哪个方向来：0° 右、90° 上、180° 左、270° 下（和 PS 图层样式的角度一样）。聚光灯绕着照射中心转">方向 <input id="leAz" type="range" min="0" max="360" step="1" style="width:150px"> <input id="leAzN" type="number" min="0" max="360" step="1" style="width:56px">°</label></div>
+        <div><label title="光线和画面的夹角：越小越贴着画面斜射（影子拉长、起伏更明显），90° = 正上方直射">仰角 <input id="leEl" type="range" min="1" max="90" step="1" style="width:150px"> <input id="leElN" type="number" min="1" max="90" step="1" style="width:56px">°</label></div>
+      </div>
     </div>
     <div style="border-top:1px solid #333;margin-top:4px;padding-top:4px">
       <div><label>着色 <input id="leColz" type="color"></label></div>
@@ -196,6 +200,13 @@ W.Burns 那两层带蒙版的光源副本，蒙版是把强光挡在脸上，对
       <div><label>环境 <input id="leAmb" type="range" min="-100" max="100" step="1"> <input id="leAmbN" type="number" style="width:56px"></label></div>
       <div><label>纹理 <select id="leTex"><option value="none">无</option><option value="r">红</option><option value="g">绿</option><option value="b">蓝</option><option value="a">透明度（图标外形）</option></select></label></div>
       <div><label>高度 <input id="leHgt" type="range" min="0" max="100" step="1"> <input id="leHgtN" type="number" style="width:56px"></label></div>
+    </div>
+    <div style="border-top:1px solid #333;margin-top:4px;padding-top:4px">
+      <div><b>只照圈出来的地方</b></div>
+      <div><label>画选区 <select id="leSelMode"><option value="off">关（拖灯）</option><option value="lasso">套索：按住拖动画一圈</option><option value="poly">多边形：点一下加一个点，点回起点或双击收尾</option></select></label></div>
+      <div><label title="选区边缘的过渡宽度">羽化 <input id="leFeather" type="range" min="0" max="80" step="1" value="12"> <span id="leFeatherV">12 px</span></label>
+        <label><input id="leInv" type="checkbox"> 反选</label> <button id="leSelClear">清除选区</button></div>
+      <div class="note" style="line-height:1.5">圈完后光照只作用在圈内，圈外保持原图；按住 Shift 再圈可以加选多块。要调灯就把「画选区」切回「关」。</div>
     </div>
     <div style="margin-top:6px"><button id="leExport">导出 PNG（原尺寸）</button> <a id="leDl" style="color:#9cf;display:none"></a></div>
   </div>
@@ -803,4 +814,4 @@ document.getElementById('artText').oninput = () => { document.getElementById('ar
 <script src="psdgrade.js?v=3"></script>
 <script src="overlay.js?v=3"></script>
 <script src="lighting_presets.js?v=2"></script>
-<script src="lighting.js?v=2"></script>
+<script src="lighting.js?v=3"></script>
