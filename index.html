@@ -456,6 +456,22 @@ function trimBox(c, withGlow) {
   }
   return x1 < 0 ? null : [x0, y0, x1 - x0 + 1, y1 - y0 + 1];
 }
+/* 裁切框外面还有一圈很淡的外发光（透明度 ≤ 框的阈值），裁切时被一刀切断，导出图上就多出一个长方形的发光边界
+   （用户 2026-11-28 反馈）。这里先量出「框外最亮的那点」的透明度 T，把整张图的透明度按 T→T+60 平滑收到 0：
+   框外全部归零，框内的发光顺着字形自然淡出，不再有直边。字身和紧光晕（透明度远高于 T）不受影响。 */
+function cleanEdge(src, box) {
+  const W = src.width, H = src.height, [bx, by, bw, bh] = box;
+  const img = src.getContext('2d').getImageData(0, 0, W, H), d = img.data;
+  let T = 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    if (x >= bx && x < bx + bw && y >= by && y < by + bh) continue;
+    const a = d[(y * W + x) * 4 + 3]; if (a > T) T = a;
+  }
+  if (T === 0 || T >= 250) return src;                // 不含外光模式下框可能切到字身，那种不动
+  const R = Math.min(60, 255 - T);
+  for (let i = 3; i < d.length; i += 4) { const t = Math.min(1, Math.max(0, (d[i] - T) / R)); d[i] = Math.round(d[i] * t * t * (3 - 2 * t)); }
+  const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').putImageData(img, 0, 0); return c;
+}
 function fitSquare(src, box, N, padPx, black) {
   let [sx, sy, sw, sh] = box, cur = document.createElement('canvas');
   cur.width = sw; cur.height = sh; cur.getContext('2d').drawImage(src, sx, sy, sw, sh, 0, 0, sw, sh);
@@ -477,12 +493,13 @@ function runExport() {
   exUrls.forEach(u => URL.revokeObjectURL(u)); exUrls = []; box.innerHTML = '';
   const kind = $('exItem').value, src = itemCanvas(kind);
   if (!src) { $('exNote').textContent = '还没上传图标：先在最上面「上传白色/任意 PNG 图标」选一张。'; return; }
-  const bb = trimBox(src, $('exGlow').checked); if (!bb) return;
+  const bb0 = trimBox(src, $('exGlow').checked); if (!bb0) return;
+  const cl = cleanEdge(src, bb0), bb = bb0;
   const sizes = EX_SIZES.slice(); const cu = +$('exCustom').value; if (cu >= 8) sizes.push(cu);
   const padPx = Math.max(0, +$('exPad').value || 0), black = $('exBg').value === 'black';
   const name = `neon_${preset.value}_${kind}`;
   sizes.forEach(N => {
-    const c = fitSquare(src, bb, N, padPx, black);
+    const c = fitSquare(cl, bb, N, padPx, black);
     const cell = document.createElement('div'); cell.style.textAlign = 'center';
     cell.innerHTML = `<div style="font-size:12px;color:#aaa;margin-bottom:4px">${N}×${N}</div>`;
     c.toBlob(b => {
