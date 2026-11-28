@@ -34,7 +34,6 @@
   <label>外光大小 <input id="gsz" type="range" min="0.2" max="1.2" step=".05" value="0.55"></label>
   <label>后排压暗 <input id="burn" type="range" min="0" max="1.5" step=".05" value="1"></label>
   <label>对齐 <select id="al"><option value="center">居中</option><option value="left">左</option><option value="right">右</option></select></label>
-  <label>副标题（白字，可空）<input id="sub" value="扩大社会保障" size="12"></label>
 </div>
 <div class="row" style="margin-top:8px"><canvas id="stack" width="420" height="200"></canvas><canvas id="stackZ" width="840" height="400"></canvas><img id="stackRef" src="glowref/12.png" style="height:264px"></div>
 
@@ -243,18 +242,12 @@ function renderStack(cv, withBg = true) {
     const P = Object.assign({}, PRESETS[name], { stops: stackStops(name, p.depth, burn), seam: 0.9, coreA: 0, glowSize: +$('gsz').value });
     neon(g, p.m.c, Math.round(x), Math.round(p.top), P, amt, p.m.bands, phase);
   }));
-  const sub = $('sub').value.trim();
-  if (sub) {
-    g.save(); g.font = '20px "Microsoft YaHei", sans-serif'; g.textAlign = 'center'; g.fillStyle = '#eee';
-    g.shadowColor = 'rgba(0,0,0,.9)'; g.shadowBlur = 4; g.shadowOffsetY = 1;
-    g.fillText(sub, cx, y + 26); g.restore();
-  }
   if (cv === $('stack')) { const z = $('stackZ').getContext('2d'); z.imageSmoothingEnabled = false; z.drawImage(cv, 0, 0, 840, 400); }
 }
 /* === 按像素导出 ===
    每个元素先在透明画布上按实验台里的正常尺寸画好（这样光晕比例和预览一致），
    裁掉透明边，再等比缩进 N×N 正方形居中。缩小用逐级减半，避免一次缩太多发糊/锯齿。 */
-const EX_SIZES = [40, 45, 50, 55, 60];
+const EX_SIZES = [55, 60, 70, 80, 90];   // 用户 2026-11-28：50 及以下不要，加 70/80/90
 function itemCanvas(kind) {
   const P = PRESETS[preset.value], amt = +document.getElementById('amt').value, red = preset.value === 'red';
   const pad = 60, wrap = (mask, draw) => {
@@ -328,7 +321,7 @@ function runExport() {
 ['exItem', 'exBg', 'exPad', 'exCustom', 'exGlow'].forEach(id => document.getElementById(id).oninput = runExport);
 const render0 = render;
 render = function () { render0(); renderStack(); if (window.runExport) runExport(); };
-['s1','z1','s2','z2','s3','z3','ov','burn','al','sub','gsz'].forEach(id => document.getElementById(id).oninput = render);
+['s1','z1','s2','z2','s3','z3','ov','burn','al','gsz'].forEach(id => document.getElementById(id).oninput = render);
 ['preset','amt','bg'].forEach(id => document.getElementById(id).oninput = render);
 document.getElementById('up').onchange = e => { const im = new Image(); im.onload = () => { upload = im; render(); }; im.src = URL.createObjectURL(e.target.files[0]); };
 document.fonts.ready.then(render); render();
