@@ -1,11 +1,14 @@
 <!doctype html>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>霓虹光效实验台 · 红 / 金</title>
 <style>
   body { background:#1b1b1b; color:#ddd; font:14px system-ui, sans-serif; margin:16px; }
   h2 { font-size:15px; margin:18px 0 6px; color:#aaa; font-weight:600 }
   .row { display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap }
   canvas, img { image-rendering:pixelated; background:#000 }
+  canvas, .ref img, #stackRef { max-width:100%; height:auto }   /* 手机上不横向溢出 */
+  @media (max-width: 700px) { body { margin:8px } label { display:inline-block; margin:4px 10px 4px 0 } }
   .ref img { height:194px }
   label { margin-right:14px }
   .note { color:#888; font-size:12px; max-width:900px; line-height:1.6 }
