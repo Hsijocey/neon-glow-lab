@@ -273,7 +273,8 @@ function itemCanvas(kind) {
 function trimBox(c, withGlow) {
   const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
   for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
-    const i = (y * c.width + x) * 4, on = withGlow ? d[i + 3] > 40 :   // >6 会把极淡的外辉光也算进去，图标在 40px 里只剩一半大 (d[i + 3] > 200 && d[i] + d[i + 1] + d[i + 2] > 450);
+    // 外光阈值 40：>6 会把极淡的外辉光也算进去，图标在 40px 里只剩一半大
+    const i = (y * c.width + x) * 4, on = withGlow ? d[i + 3] > 40 : (d[i + 3] > 200 && d[i] + d[i + 1] + d[i + 2] > 450);
     if (on) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   }
   return x1 < 0 ? null : [x0, y0, x1 - x0 + 1, y1 - y0 + 1];
