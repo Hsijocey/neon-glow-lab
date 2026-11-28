@@ -15,7 +15,14 @@
 </style>
 <h1 style="font-size:18px">霓虹光效实验台（红 = 粉红霓虹，金 = 柠檬金霓虹，青 = W.Burns 荧光国徽）</h1>
 <div>
-  <label>预设 <select id="preset"><option value="red">红</option><option value="gold">金</option><option value="cyan">青（W.Burns 荧光国徽）</option></select></label>
+  <label>预设 <select id="preset"><option value="red">红</option><option value="gold">金</option><option value="cyan">青（W.Burns 荧光国徽）</option><option value="mono">单色（任意颜色）</option><option value="grad">渐变荧光</option></select></label>
+  <span id="monoBox" style="display:none"><label>荧光颜色 <input id="neonCol" type="color" value="#ff3df5"></label></span>
+  <span id="satBox" style="display:none"><label title="0 = 和红/金/青一样近白的霓虹字身；往右字身越接近纯色，渐变越明显">字身浓度 <input id="neonSat" type="range" min="0" max="1" step="0.05" value="0.55"></label></span>
+  <span id="gradBox" style="display:none">
+    <label>渐变配色 <select id="gradPre"></select></label>
+    <label><input id="g1" type="color"> → <input id="g2" type="color"> → <input id="g3" type="color"> <label style="margin:0"><input id="g3on" type="checkbox"> 第三色</label></label>
+    <label>方向 <select id="gradDir"><option value="v">上 → 下</option><option value="h">左 → 右</option></select></label>
+  </span>
   <label>强度 <input id="amt" type="range" min="0" max="2" step=".05" value="1"></label>
   <label>背景 <select id="bg"><option value="photo">暗照片</option><option value="black">纯黑</option></select></label>
   <label>上传白色/任意 PNG 图标 <input id="up" type="file" accept="image/*"></label>
@@ -68,7 +75,7 @@
 <div style="margin-top:6px">
   <label>点图设置 <select id="tlClick"><option value="light">光源（替换）</option><option value="add">再加一个光源</option><option value="face">脸部保护区</option></select></label>
   <label title="青：发光体的大小，光源副本跟着它放大（越大，青色铺得越开）；红 / 铜 / 金：红色映射加强、加深减淡白斑的范围。「成品灰图」模式下明暗锁定，只改颜色。">光源半径 <input id="tlR" type="range" min="0.05" max="0.6" step="0.01" value="0.3"> <span id="tlRV"></span></label>
-  <label>光源颜色 <input id="tlCol" type="color" value="#9df4f9"></label>
+  <label title="青色两种：光源（荧光）颜色，任意颜色都行，光源副本和发光体都用它；红 / 铜 / 金的主色在下面图层表「渐变映射」里两个颜色改">光源 / 荧光颜色 <input id="tlCol" type="color" value="#9df4f9"></label>
   <button id="tlAuto">自动找光源</button>
   <button id="tlClr">清除脸部保护</button>
   <label title="可选：单独上传发光体（如荧光国徽，透明 PNG），按素材画布大小铺满；不传就用上面的圆形光源">光源图（可选）<input id="tlLight" type="file" accept="image/*"></label>
@@ -93,6 +100,34 @@ W.Burns 那两层带蒙版的光源副本，蒙版是把强光挡在脸上，对
 核对结果：用 PSD 里真实的光源副本，W.Burns 人像 / 徽章 / 文字的颜色误差 1.1 / 3.1 / 5.2 色阶，pc09 人像 / 坦克 1.7；红色整体调色栈 1.4–1.5。
 网页版只有一张拍平的图、光源是自动或手点的：在你给的 W.Burns 黑白 / 彩色同图上，暗部差 1–3 色阶、脸部中间调差 5 左右，国徽外圈亮部还偏青一些；红 / 铜的手绘蒙版只能按光源位置和半径估。
 「成品灰图」模式：逐像素反推「打光前的灰度」，使上色后的亮度正好等于你的灰图，所以只加颜色不改明暗（反推不到的极暗处——多半是背景——按比例压回原亮度，不会被光源抬成一层青雾）。手机：长按下面的图保存。</p>
+
+<h1 style="font-size:18px;margin-top:34px;border-top:1px solid #333;padding-top:18px">一键打光覆盖（半透明渐变光 PNG，做完后整张盖上去）</h1>
+<div>
+  <label>配色 <select id="ovPre"></select></label>
+  <label><input id="ov1" type="color"> → <input id="ov2" type="color"> → <input id="ov3" type="color"> <label style="margin:0"><input id="ov3on" type="checkbox"> 第三色</label></label>
+  <label>形状 <select id="ovShape"><option value="linear">线性（按角度）</option><option value="radial">径向（点图放光源）</option><option value="side">侧光（一侧亮、另一侧透明）</option></select></label>
+  <label>角度 <input id="ovAng" type="range" min="0" max="360" step="1" value="135"> <span id="ovAngV"></span></label>
+</div>
+<div style="margin-top:6px">
+  <label title="最实的地方有多不透明">不透明度 <input id="ovOp" type="range" min="0.1" max="1" step="0.01" value="0.6"> <span id="ovOpV"></span></label>
+  <label title="0 = 整张一样实；往右越往渐变末端越透明（像光从第一个颜色那边打过来）">透明度衰减 <input id="ovFall" type="range" min="0" max="1" step="0.01" value="0.35"> <span id="ovFallV"></span></label>
+  <label title="径向光的大小（占长边）">径向半径 <input id="ovRad" type="range" min="0.2" max="1.5" step="0.01" value="0.8"></label>
+  <label>尺寸 <input id="ovW" type="number" value="170" min="8" max="4096" style="width:64px"> × <input id="ovH" type="number" value="150" min="8" max="4096" style="width:64px"></label>
+</div>
+<div style="margin-top:6px">
+  <label>预览底图（可选，尺寸会跟着它） <input id="ovBase" type="file" accept="image/*"></label>
+  <button id="ovFromPsd" title="把上面「按 PSD 上色」的结果拿来当底图">用上面上色的结果</button>
+  <label title="只影响预览和「合成图」；导出的覆盖 PNG 本身是普通半透明图，在 PS 里可以再选混合模式">预览混合 <select id="ovMode"><option value="source-over">正常</option><option value="soft-light">柔光</option><option value="overlay">叠加</option><option value="screen">滤色</option><option value="color">颜色</option><option value="hard-light">强光</option></select></label>
+</div>
+<div class="row" style="margin-top:8px;align-items:flex-start;gap:12px">
+  <div><div class="note">覆盖层本身（棋盘格 = 透明；点图设径向光中心）</div><canvas id="ovCv" width="10" height="10" style="cursor:crosshair"></canvas></div>
+  <div><div class="note">盖到底图上的效果</div><canvas id="ovPrev" width="10" height="10"></canvas></div>
+</div>
+<div style="margin-top:8px"><a id="ovDl" style="color:#9cf;display:none">下载覆盖层 PNG</a> <a id="ovDl2" style="margin-left:14px;color:#9cf;display:none">下载合成图 PNG</a></div>
+<div class="row" style="margin-top:6px;gap:16px"><img id="ovImg" style="display:none"><img id="ovImg2" style="display:none"></div>
+<p class="note">颜色在 OKLab 里插值（比直接 RGB 混过渡更顺，不会在中间发灰）、带缓入缓出，并加了 ±0.5 级的抖动防止色带。线性 = 按角度从第一个颜色渐变到最后一个；
+径向 = 从你点的位置向外；侧光 = 线性但另一端完全透明。导出的覆盖层是普通半透明 PNG，盖在成品上（PS 里放最上层，正常 / 柔光 / 叠加都可以试）。
+配色和上面的渐变荧光共用一套（uiGradients 里挑的亮色组 + 黄→橙、蓝→青）。</p>
 
 <h1 style="font-size:18px;margin-top:34px;border-top:1px solid #333;padding-top:18px">艺术字（金属花体字，仿 economic_boom.psd 的 ℛℳ）</h1>
 <div>
@@ -134,7 +169,75 @@ const PRESETS = {
   // 青：量自 2026-04-04_WBurns.psd 的荧光国徽（字身颜色叠加白、外发光 滤色 #0AD6E8 8px）：字身 243,255,255，近光晕 88,234,243
   cyan: { top:'#f6ffff', mid:'#e2fcfd', bot:'#b4f3f8', halo:'10,214,232', bloom:'10,214,232', core:'255,255,255', seamRGB:'0,28,34' },
 };
-const REFS = { red:['1','2','3','4'], gold:['5','6','7','8','9','10','11'], cyan:['13'] };
+const REFS = { red:['1','2','3','4'], gold:['5','6','7','8','9','10','11'], cyan:['13'], mono:[], grad:[] };
+
+/* ===== 任意颜色 / 渐变荧光 =====
+   单色：按红/金/青三套量出来的规律从一个颜色生成整套（字面 顶≈90% 白 → 中 60% → 底 35% 白，紧光晕 = 该色略压暗，宽辉光 = 该色，
+   叠字后排底部往该色的深色「烧」）。渐变：每个颜色各渲一遍完整的霓虹（字面 + 光晕 + 辉光），再按位置用三角权重混合，
+   所以光晕和辉光也跟着渐变，不只是字面变色。配色取自 uiGradients（github.com/ghosh/uiGradients）里亮度够、适合发光的几组 + 常用的黄→橙、蓝→青。 */
+const GRAD_PRESETS = [
+  ['黄 → 橙', ['#ffe14d', '#ff7a1a']], ['蓝 → 青', ['#2f6bff', '#22e6ff']],
+  ['Mango 芒果', ['#ffe259', '#ffa751']], ['Juicy Orange 橙汁', ['#ffc837', '#ff8008']], ['Citrus Peel 柑橘', ['#fdc830', '#f37335']],
+  ['Flare 火光', ['#f5af19', '#f12711']], ['Ibiza Sunset 日落', ['#ff6a00', '#ee0979']], ['Sweet Morning 晨光', ['#ffc371', '#ff5f6d']],
+  ['Bloody Mary 血腥玛丽', ['#ff512f', '#dd2476']], ['Shifter 洋红', ['#f80759', '#bc4e9c']],
+  ['Blue Raspberry 蓝莓', ['#00b4db', '#0083b0']], ['Neon Life 霓虹绿青', ['#b3ffab', '#12fff7']], ['Summer Dog 薄荷', ['#a8ff78', '#78ffd6']],
+  ['Quepal 翡翠', ['#38ef7d', '#11998e']], ['Electric Violet 电紫', ['#8e54e9', '#4776e6']], ['Azure Pop 粉青', ['#ef32d9', '#89fffd']],
+  ['Sublime Vivid 粉蓝', ['#fc466b', '#3f5efb']], ['Rose Water 玫瑰水', ['#e55d87', '#5fc3e4']], ['Wiretap 紫红橙', ['#8a2387', '#e94057', '#f27121']],
+  ['金 → 白（暖光）', ['#fff3c4', '#ffb300']], ['粉 → 紫', ['#ff7ad9', '#9b4dff']], ['青 → 紫', ['#22e6ff', '#a64dff']],
+];
+const hexRGB = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+const rgbHex = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+const tint = (c, t) => c.map(v => v + (255 - v) * t);           // 往白混
+const shade = (c, k) => c.map(v => v * k);                       // 压暗
+function colorPreset(hex, sat) {
+  // sat = 字身浓度：0 = 和红/金/青一样近白的霓虹字身，1 = 字身接近纯色（渐变才看得清）；只缩放往白混的比例，光晕不变
+  if (sat == null) sat = +((document.getElementById('neonSat') || {}).value || 0.5);
+  const c0 = hexRGB(hex), hx = (a) => rgbHex(a), rgb = a => a.map(Math.round).join(','), kk = 1 - 0.75 * sat;
+  const c = c0, tint = (a, t) => a.map(v => v + (255 - v) * t * kk);
+  return {
+    top: hx(tint(c, .9)), mid: hx(tint(c, .6)), bot: hx(tint(c, .35)),
+    halo: rgb(shade(c, .85)), bloom: rgb(c), core: rgb(tint(c, .93)), seamRGB: rgb(shade(c, .13)),
+    stack: [
+      [[0, hx(tint(c, .9))], [.5, hx(tint(c, .6))], [1, hx(tint(c, .35))]],
+      [[0, hx(tint(c, .88))], [.3, hx(tint(c, .7))], [.5, hx(tint(c, .45))], [.7, hx(tint(c, .15))], [1, hx(shade(c, .85))]],
+      [[0, hx(tint(c, .82))], [.27, hx(tint(c, .62))], [.45, hx(tint(c, .38))], [.64, hx(tint(c, .12))], [.82, hx(shade(c, .82))], [1, hx(shade(c, .66))]],
+    ],
+  };
+}
+const $v = id => document.getElementById(id).value;
+function gradColors() { const a = [$v('g1'), $v('g2')]; if (document.getElementById('g3on').checked) a.push($v('g3')); return a; }
+function getP() {
+  const k = preset.value;
+  if (k === 'mono') return colorPreset($v('neonCol'));
+  if (k === 'grad') return Object.assign(colorPreset($v('g1')), { grad: gradColors(), dir: $v('gradDir') });
+  return PRESETS[k];
+}
+function getStack(name) { return name === 'mono' ? colorPreset($v('neonCol')).stack : name === 'grad' ? colorPreset($v('g1')).stack : STACK[name]; }
+// 渐变荧光：每个颜色渲一整套，再按位置三角权重相加（lighter 相加预乘色 = 精确的线性插值）
+function neonX(dst, mask, x, y, P, amt = 1, bands, phase) {
+  if (!P.grad) return neon(dst, mask, x, y, P, amt, bands, phase);
+  const gs = P.glowSize == null ? 1 : P.glowSize, pad = Math.ceil(mask.height * 1.4 * gs) + 16;
+  const W = mask.width + pad * 2, H = mask.height + pad * 2;
+  const acc = document.createElement('canvas'); acc.width = W; acc.height = H; const ga = acc.getContext('2d');
+  const bs = bands || [[0, mask.height]];
+  // 渐变跨度（acc 坐标）：给了 gradRange（叠字整块）就用它，否则用本元素自己的字身范围
+  let a0, a1;
+  if (P.dir === 'h') { a0 = pad; a1 = pad + mask.width; }
+  else if (P.gradRange) { a0 = P.gradRange[0] - (y - pad); a1 = P.gradRange[1] - (y - pad); }
+  else { a0 = pad + bs[0][0]; a1 = pad + bs[bs.length - 1][1]; }
+  const n = P.grad.length;
+  P.grad.forEach((col, i) => {
+    const C = colorPreset(col), Pi = Object.assign({}, P, C, { grad: null });
+    Pi.stops = P.depth != null ? stackStopsArr(C.stack, P.depth, P.burn) : undefined;
+    const t = document.createElement('canvas'); t.width = W; t.height = H; const g = t.getContext('2d');
+    neon(g, mask, pad, pad, Pi, amt, bands, phase);
+    const lg = P.dir === 'h' ? g.createLinearGradient(a0, 0, a1, 0) : g.createLinearGradient(0, a0, 0, a1);
+    for (let j = 0; j < n; j++) lg.addColorStop(n === 1 ? 0 : j / (n - 1), j === i ? 'rgba(0,0,0,1)' : 'rgba(0,0,0,0)');
+    g.globalCompositeOperation = 'destination-in'; g.fillStyle = lg; g.fillRect(0, 0, W, H);
+    ga.globalCompositeOperation = 'lighter'; ga.drawImage(t, 0, 0);
+  });
+  dst.drawImage(acc, x - pad, y - pad);
+}
 
 /* 核心：把任意 alpha 形状（字、圆环、图标）变成霓虹。mask = 画好形状的 canvas（颜色不限，只用 alpha）。
    bands = [[y0,y1],...] 每一行字/每个图标的竖向范围，用来铺字面渐变；不给就用整张的范围。 */
@@ -245,21 +348,21 @@ function bgPhoto(g, W, H) {
     g.beginPath(); g.ellipse(Math.abs(rnd(i+1))*W, Math.abs(rnd(i+2))*H, 20+30*Math.abs(rnd(i+4)), 30+40*Math.abs(rnd(i+5)), 0, 0, 7); g.fill(); }
 }
 function render() {
-  const P = PRESETS[preset.value], amt = +document.getElementById('amt').value;
+  const P = getP(), amt = +document.getElementById('amt').value;
   const out = document.getElementById('out'), g = out.getContext('2d');
   if (bg.value === 'black') { g.fillStyle = '#000'; g.fillRect(0, 0, out.width, out.height); } else bgPhoto(g, out.width, out.height);
   const red = preset.value === 'red';
   const t = red ? textMask(['СВЕРХ', 'ЧЕЛОВЕК'], '"Arial Black", Impact, sans-serif', 30, 27)
                 : textMask(['EVERY DAY', 'IS NIGHT'], '"Arial Black", Impact, sans-serif', 30, 27);
-  neon(g, t.c, 12, 12, P, amt, t.bands);
+  neonX(g, t.c, 12, 12, P, amt, t.bands);
   const z = textMask(['超人之神 炫目之光'], '"Microsoft YaHei", sans-serif', 26, 30);
-  neon(g, z.c, 12, 90, P, amt, z.bands.map(([a, b]) => [a - 4, b + 4]));
-  neon(g, ringsMask(46), 270, 20, P, amt);
-  if (red) neon(g, skullMask(), 400, 40, P, amt); else neon(g, netMask(), 370, 10, P, amt);
-  if (upload) { const c = document.createElement('canvas'); const s = Math.min(1, 90 / upload.height); c.width = upload.width*s; c.height = upload.height*s; c.getContext('2d').drawImage(upload, 0, 0, c.width, c.height); neon(g, c, 280, 130, P, amt); }
+  neonX(g, z.c, 12, 90, P, amt, z.bands.map(([a, b]) => [a - 4, b + 4]));
+  neonX(g, ringsMask(46), 270, 20, P, amt);
+  if (red) neonX(g, skullMask(), 400, 40, P, amt); else neonX(g, netMask(), 370, 10, P, amt);
+  if (upload) { const c = document.createElement('canvas'); const s = Math.min(1, 90 / upload.height); c.width = upload.width*s; c.height = upload.height*s; c.getContext('2d').drawImage(upload, 0, 0, c.width, c.height); neonX(g, c, 280, 130, P, amt); }
   const zc = document.getElementById('zoom').getContext('2d'); zc.imageSmoothingEnabled = false;
   zc.drawImage(out, 0, 0, 1120, 460);
-  document.getElementById('refs').innerHTML = REFS[preset.value].map(n => `<img src="glowref/${n}.png">`).join('');
+  document.getElementById('refs').innerHTML = (REFS[preset.value] || []).map(n => `<img src="glowref/${n}.png">`).join('');
 }
 /* 叠字：量自参考图 12（work/glow_stack 量测，见 CLAUDE.md）。
    最前排 = 正常字面（暖白 → 柠檬 / 粉白 → 桃红）；往后每一排的字面在底部「烧」成更深更饱和的颜色，
@@ -283,9 +386,10 @@ const STACK = {
 };
 const mix = (a, b, t) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.substr(1 + i, 2), 16) * (1 - t) + parseInt(b.substr(1 + i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
 // burn = 0 → 后排也用最前排的颜色；1 = 参考图；>1 更深（按「最前排 → 该排」的差值外推，只取底部几档）
-function stackStops(name, depth, burn) {
-  if (depth === 0) return STACK[name][0];
-  const deep = STACK[name][Math.min(depth, 2)], front = STACK[name][0];
+function stackStops(name, depth, burn) { return stackStopsArr(getStack(name), depth, burn); }
+function stackStopsArr(S, depth, burn) {
+  if (depth === 0) return S[0];
+  const deep = S[Math.min(depth, 2)], front = S[0];
   const colAt = (st, t) => { for (let i = 1; i < st.length; i++) if (t <= st[i][0]) { const [t0, c0] = st[i - 1], [t1, c1] = st[i]; return mix(c0, c1, (t - t0) / (t1 - t0)); } return st[st.length - 1][1]; };
   return deep.map(([t, c]) => { const f = colAt(front, t); return [t, extrap(f, c, burn)]; });
 }
@@ -311,12 +415,13 @@ function renderStack(cv, withBg = true) {
   // 后排的渐变终点 = 被下一排盖住的地方（参考图里最深的颜色正好露在暗缝上面）
   placed.forEach((p, i) => { if (i < n - 1) { const nx = rows[i + 1].z * CAP; p.m.bands = p.m.bands.map(([a, b]) => [a, b - ov * nx]); } });
   const wMax = Math.max(...placed.map(p => p.m.c.width));
+  const span = !n ? null : [placed[0].top + placed[0].m.bands[0][0], placed[n - 1].top + placed[n - 1].m.bands[0][1]];   // 渐变荧光：整块叠字一条渐变
   // 从后往前画（第 1 行最先）
   // 先画所有宽辉光，再从后往前画字身：前排的辉光不能叠亮后排的字（否则后排底部的「烧暗」就没了）
   ['bloom', 'halo', 'body'].forEach(phase => placed.forEach(p => {
     const x = al === 'center' ? cx - p.m.c.width / 2 : al === 'left' ? cx - wMax / 2 : cx + wMax / 2 - p.m.c.width;
-    const P = Object.assign({}, PRESETS[name], { stops: stackStops(name, p.depth, burn), seam: 0.9, coreA: 0, glowSize: +$('gsz').value });
-    neon(g, p.m.c, Math.round(x), Math.round(p.top), P, amt, p.m.bands, phase);
+    const P = Object.assign({}, getP(), { stops: stackStops(name, p.depth, burn), seam: 0.9, coreA: 0, glowSize: +$('gsz').value, depth: p.depth, burn, gradRange: span });
+    neonX(g, p.m.c, Math.round(x), Math.round(p.top), P, amt, p.m.bands, phase);
   }));
   if (cv === $('stack')) { const z = $('stackZ').getContext('2d'); z.imageSmoothingEnabled = false; z.drawImage(cv, 0, 0, 840, 400); }
 }
@@ -325,21 +430,21 @@ function renderStack(cv, withBg = true) {
    裁掉透明边，再等比缩进 N×N 正方形居中。缩小用逐级减半，避免一次缩太多发糊/锯齿。 */
 const EX_SIZES = [55, 60, 70, 80, 90];   // 用户 2026-11-28：50 及以下不要，加 70/80/90
 function itemCanvas(kind) {
-  const P = PRESETS[preset.value], amt = +document.getElementById('amt').value, red = preset.value === 'red';
+  const P = getP(), amt = +document.getElementById('amt').value, red = preset.value === 'red';
   const pad = 60, wrap = (mask, draw) => {
     const c = document.createElement('canvas'); c.width = mask.width + pad * 2; c.height = mask.height + pad * 2;
     draw(c.getContext('2d')); return c;
   };
   if (kind === 'stack') { const c = document.createElement('canvas'); c.width = 600; c.height = 300; renderStack(c, false); return c; }
   if (kind === 'text') { const t = red ? textMask(['СВЕРХ', 'ЧЕЛОВЕК'], '"Arial Black", Impact, sans-serif', 30, 27) : textMask(['EVERY DAY', 'IS NIGHT'], '"Arial Black", Impact, sans-serif', 30, 27);
-    return wrap(t.c, g => neon(g, t.c, pad, pad, P, amt, t.bands)); }
+    return wrap(t.c, g => neonX(g, t.c, pad, pad, P, amt, t.bands)); }
   if (kind === 'zh') { const z = textMask(['超人之神 炫目之光'], '"Microsoft YaHei", sans-serif', 26, 30);
-    return wrap(z.c, g => neon(g, z.c, pad, pad, P, amt, z.bands.map(([a, b]) => [a - 4, b + 4]))); }
+    return wrap(z.c, g => neonX(g, z.c, pad, pad, P, amt, z.bands.map(([a, b]) => [a - 4, b + 4]))); }
   let m;
   if (kind === 'rings') m = ringsMask(46);
   else if (kind === 'icon') m = red ? skullMask() : netMask();
   else if (kind === 'upload') { if (!upload) return null; m = document.createElement('canvas'); const s = Math.min(1, 200 / Math.max(upload.width, upload.height)); m.width = Math.round(upload.width * s); m.height = Math.round(upload.height * s); m.getContext('2d').drawImage(upload, 0, 0, m.width, m.height); }
-  return wrap(m, g => neon(g, m, pad, pad, P, amt));
+  return wrap(m, g => neonX(g, m, pad, pad, P, amt));
 }
 // 透明边裁切：含外光时按 alpha>6 算外框；不含时按亮度较高的字身算（光晕会被切掉一部分）
 function trimBox(c, withGlow) {
@@ -398,7 +503,19 @@ function runExport() {
 const render0 = render;
 render = function () { render0(); renderStack(); if (window.runExport) runExport(); };
 ['s1','z1','s2','z2','s3','z3','ov','burn','al','gsz'].forEach(id => document.getElementById(id).oninput = render);
-['preset','amt','bg'].forEach(id => document.getElementById(id).oninput = render);
+['preset','amt','bg','neonSat','neonCol','g1','g2','g3','g3on','gradDir'].forEach(id => document.getElementById(id).oninput = render);
+// 单色 / 渐变的控件只在对应预设下显示；渐变配色下拉 = GRAD_PRESETS，选了就把颜色填进三个取色器（还能再手改）
+(() => {
+  const sel = document.getElementById('gradPre');
+  sel.innerHTML = GRAD_PRESETS.map(([nm, cs], i) => `<option value="${i}">${nm}（${cs.join(' → ')}）</option>`).join('') + '<option value="-1">自定义</option>';
+  const apply = () => { const i = +sel.value; if (i < 0) return; const cs = GRAD_PRESETS[i][1]; document.getElementById('g1').value = cs[0]; document.getElementById('g2').value = cs[1];
+    document.getElementById('g3on').checked = cs.length > 2; document.getElementById('g3').value = cs[2] || cs[1]; };
+  sel.oninput = () => { apply(); render(); };
+  ['g1', 'g2', 'g3', 'g3on'].forEach(id => document.getElementById(id).addEventListener('input', () => { sel.value = '-1'; }));
+  apply();
+  const vis = () => { document.getElementById('monoBox').style.display = preset.value === 'mono' ? '' : 'none'; document.getElementById('gradBox').style.display = preset.value === 'grad' ? '' : 'none'; document.getElementById('satBox').style.display = /mono|grad/.test(preset.value) ? '' : 'none'; };
+  preset.addEventListener('input', vis); vis();
+})();
 /* 上传：没有透明通道的图（JPG、白底/黑底 PNG）按四个角的平均色把底抠透明（软过渡），否则整张会变成一块发光方块。
    上传后导出区自动切到「上传的图标」并滚过去 —— 以前要自己去下拉框里找，用户以为只能预览不能导出（2026-11-28 反馈）。 */
 let upRaw = null;
@@ -620,5 +737,6 @@ function artRun() {
 document.getElementById('artText').oninput = () => { document.getElementById('artSrc').value = 'custom'; artRun(); };
 /* 「按 PSD 上色」一栏的代码在 psdgrade.js（LUT 数据在 psdgrade_luts.js） */
 </script>
-<script src="psdgrade_luts.js"></script>
-<script src="psdgrade.js"></script>
+<script src="psdgrade_luts.js?v=3"></script>
+<script src="psdgrade.js?v=3"></script>
+<script src="overlay.js?v=3"></script>

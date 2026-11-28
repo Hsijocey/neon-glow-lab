@@ -72,6 +72,7 @@
     gold: { ...RED_BASE, rig: 'fire', col: '#ffb040', fill: 'SOFT_LIGHT', angle: 68.91, gm2: 'SOFT_LIGHT', vib: [-8, -5], gmBase: 0.4, gmGain: 0.4, sigK: 1.7,
             gm1: [[255, 140, 0], [255, 214, 80]] },
   };
+  const rgb2hex = a => '#' + a.map(v => v.toString(16).padStart(2, '0')).join('');
   const MODE_ZH = { OVERLAY: '叠加', COLOR: '颜色', LINEAR_DODGE: '线性减淡', SOFT_LIGHT: '柔光', NORMAL: '正常' };
 
   let layers = [];                                   // 当前风格的图层表（UI 可改开关 / 不透明度）
@@ -87,7 +88,7 @@
       L.push({ t: 'gm2', mode: S.gm2, op: 38, name: '渐变映射（黑→白 = 亮度）' });
       L.push({ t: 'fill', mode: S.fill, op: 77, name: '渐变填充 1' });
       L.push({ t: 'lutT', mode: 'NORMAL', op: 102, name: '颜色查找 TealOrangePlusContrast' });
-      L.push({ t: 'gm1', mode: 'OVERLAY', op: 255, base: S.gmBase, name: `渐变映射 ${S.gm1.map(c => 'rgb(' + c + ')').join(' → ')}（手绘蒙版：按光源生成）` });
+      L.push({ t: 'gm1', mode: 'OVERLAY', op: 255, base: S.gmBase, c0: rgb2hex(S.gm1[0]), c1: rgb2hex(S.gm1[1]), name: '渐变映射（暗部色 → 亮部色，手绘蒙版按光源生成）' });
       if (S.vib) L.push({ t: 'vib', mode: 'NORMAL', op: 255, name: `自然饱和度 ${S.vib[0]} / 饱和度 ${S.vib[1]}` });
       L.push({ t: 'dodge', mode: 'SOFT_LIGHT', op: 84, name: '加深减淡层（光源处白、底部黑，按光源生成）' });
       L.push({ t: 'lutE', mode: 'NORMAL', op: 102, name: '颜色查找 Fuji ETERNA 250D' });
@@ -101,9 +102,11 @@
       `<div><label style="margin:0"><input type="checkbox" data-k="${k}" class="tlOn" ${l.on ? 'checked' : ''}> ${l.name}</label>
        <span style="color:#888">· ${MODE_ZH[l.mode] || l.mode}</span>
        <input type="number" class="tlOp" data-k="${k}" value="${l.op}" min="0" max="255" style="width:52px">
-       ${l.t === 'gm1' ? `<label style="margin-left:6px" title="离光源远处的强度（光源处再 +0.4，范围随光源半径）；p399 ≈ 0.4、Trump ≈ 0.3">蒙版强度 <input type="number" class="tlBase" data-k="${k}" value="${l.base}" min="0" max="1" step="0.05" style="width:56px"></label>` : ''}</div>`).join('');
+       ${l.t === 'gm1' ? `<input type="color" class="tlC0" data-k="${k}" value="${l.c0}"> → <input type="color" class="tlC1" data-k="${k}" value="${l.c1}"> <label style="margin-left:6px" title="离光源远处的强度（光源处再 +0.4，范围随光源半径）；p399 ≈ 0.4、Trump ≈ 0.3">蒙版强度 <input type="number" class="tlBase" data-k="${k}" value="${l.base}" min="0" max="1" step="0.05" style="width:56px"></label>` : ''}</div>`).join('');
     box.querySelectorAll('.tlOn').forEach(e => e.onchange = () => { layers[+e.dataset.k].on = e.checked; schedule(); });
     box.querySelectorAll('.tlOp').forEach(e => e.onchange = () => { layers[+e.dataset.k].op = Math.max(0, Math.min(255, +e.value)); schedule(); });
+    box.querySelectorAll('.tlC0').forEach(e => e.oninput = () => { layers[+e.dataset.k].c0 = e.value; schedule(); });
+    box.querySelectorAll('.tlC1').forEach(e => e.oninput = () => { layers[+e.dataset.k].c1 = e.value; schedule(); });
     box.querySelectorAll('.tlBase').forEach(e => e.onchange = () => { layers[+e.dataset.k].base = clamp01(+e.value); fieldsKey = ''; schedule(); });
   }
 
@@ -289,7 +292,8 @@
     // 渐变填充（深紫 43,28,49 → 白，不透明度 100% → 0%，线性，角度 / 缩放 155%）
     let fdx = 0, fdy = 0, fL = 1;
     if (S.stack === 'red') { const th = S.angle * Math.PI / 180; fdx = Math.cos(th); fdy = -Math.sin(th); fL = (Math.abs(W * fdx) + Math.abs(H * fdy)) * 1.55; }
-    const c0 = S.gm1 ? S.gm1[0].map(v => v / 255) : null, c1 = S.gm1 ? S.gm1[1].map(v => v / 255) : null;
+    const gl1 = layers.find(l => l.t === 'gm1'), h2 = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255);
+    const c0 = gl1 ? h2(gl1.c0) : null, c1 = gl1 ? h2(gl1.c1) : null;
     let ft = 0, fa = 0, gmv = 0, dgv = 0, sg = 0;
     const apply = v => {                             // 灰度 v 的素材 -> 走完图层栈 -> C
       C[0] = C[1] = C[2] = v;
@@ -377,7 +381,7 @@
     $('tlRV').textContent = Math.round(+$('tlR').value * 100) + '%';
     if (!src) return;
     show($('tlIn'), src, true);
-    const t0 = performance.now(), outc = render();
+    const t0 = performance.now(), outc = render(); window.psdGradeLast = outc;
     $('tlBusy').textContent = `（${Math.round(performance.now() - t0)} ms）`;
     show($('tlOut'), outc, false);
     let ex = outc; const tw = +$('tlW').value;
